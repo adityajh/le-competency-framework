@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AssessSection from "./Assess.jsx";
 
 // ─── DOMAINS ──────────────────────────────────────────────────────────────────
 const DOMAINS = [
@@ -614,6 +615,7 @@ const SECTIONS = [
   { id: "ratios",  label: "Role Ratios" },
   { id: "jdi",     label: "JDI" },
   { id: "cadence", label: "Cadence" },
+  { id: "assess",  label: "Assessment" },
 ];
 
 // ─── APP ──────────────────────────────────────────────────────────────────────
@@ -814,6 +816,9 @@ export default function App() {
               </button>
             </div>
           </div>
+        )}
+        {active === "assess" && (
+          <AssessSection competencies={COMPETENCIES} levelDefs={LEVEL_DEFS} />
         )}
       </div>
 
