@@ -8,25 +8,23 @@ const DOMAINS = [
 ];
 
 // ─── LEVEL META ───────────────────────────────────────────────────────────────
-// DELIVER: 4 operational levels
-// BUILD:   3 leadership levels (IP/Systems pathway)
-// GROW:    3 leadership levels (Revenue/Trust pathway)
+// DELIVER, BUILD, GROW: three levels each, Entry / Proficient / Mastery (Dec 2026).
+// "Basic Reliability" was retired: it now reads as below Entry, a red flag.
 const DOMAIN_LEVELS = {
   deliver: [
-    { label: "Basic Reliability", color: "#64748B", summary: "Does the job when prompted. Outputs exist but aren't consistent or self-sustaining." },
-    { label: "Solid Operator",    color: "#0d9488", summary: "Reliable and independent in their lane. Repeatable outcomes with minimal supervision." },
-    { label: "Owner",             color: "#047857", summary: "End-to-end accountability. Builds systems so results don't depend on memory or mood." },
-    { label: "Standard Setter",   color: "#065F46", summary: "Raises the bar for the whole org. Others adopt their methods. Quality scales without them." },
+    { label: "Entry",    color: "#0d9488", summary: "Reliable and independent in their lane. Repeatable outcomes with minimal supervision." },
+    { label: "Proficient",             color: "#047857", summary: "End-to-end accountability. Builds systems so results don't depend on memory or mood." },
+    { label: "Mastery",   color: "#065F46", summary: "Raises the bar for the whole org. Others adopt their methods. Quality scales without them." },
   ],
   build: [
-    { label: "Contributor",     color: "#93A8D4", summary: "Produces functional outputs within their area. Work is usable but not yet scalable or adopted by others." },
-    { label: "Systems Builder", color: "#3663AD", summary: "Designs repeatable infrastructure. Others can run what they build. Reduces dependency on the creator." },
-    { label: "Org Architect",   color: "#1E3A72", summary: "Creates compounding IP. Their systems shape how the org thinks, builds, and improves over time." },
+    { label: "Entry",     color: "#93A8D4", summary: "Produces functional outputs within their area. Work is usable but not yet scalable or adopted by others." },
+    { label: "Proficient", color: "#3663AD", summary: "Designs repeatable infrastructure. Others can run what they build. Reduces dependency on the creator." },
+    { label: "Mastery",   color: "#1E3A72", summary: "Creates compounding IP. Their systems shape how the org thinks, builds, and improves over time." },
   ],
   grow: [
-    { label: "Networker",       color: "#A78BFA", summary: "Active in the market. Building relationships and pipeline, but conversion and qualification are developing." },
-    { label: "Pipeline Owner",  color: "#6366f1", summary: "Owns their funnel end-to-end. Consistent outreach, strong qualification, reliable revenue contribution." },
-    { label: "Business Driver", color: "#3730A3", summary: "Shapes growth strategy. Builds channels, partnerships, and trust systems that compound over time." },
+    { label: "Entry",       color: "#A78BFA", summary: "Active in the market. Building relationships and pipeline, but conversion and qualification are developing." },
+    { label: "Proficient",  color: "#6366f1", summary: "Owns their funnel end-to-end. Consistent outreach, strong qualification, reliable revenue contribution." },
+    { label: "Mastery", color: "#3730A3", summary: "Shapes growth strategy. Builds channels, partnerships, and trust systems that compound over time." },
   ],
 };
 
@@ -34,110 +32,104 @@ const DOMAIN_LEVELS = {
 const LEVEL_DEFS = {
   execution: {
     deliver: [
-      { label: "Basic Reliability", def: "Inconsistent delivery; slips through; escalations needed to close gaps." },
-      { label: "Solid Operator",    def: "Reliable delivery; resolves routine issues quietly and on time." },
-      { label: "Owner",             def: "Anticipates risks; improves consistency of student experience." },
-      { label: "Standard Setter",   def: "Scales boringly excellent delivery; routines protect quality across every cohort." },
+      { label: "Entry",    def: "Reliable delivery; resolves routine issues quietly and on time." },
+      { label: "Proficient",             def: "Anticipates risks; improves consistency of student experience." },
+      { label: "Mastery",   def: "Scales boringly excellent delivery; routines protect quality across every cohort." },
     ],
     build: [
-      { label: "Contributor",     def: "Ships tasks when directed; playbooks and SOPs exist but need prompting and maintenance by others." },
-      { label: "Systems Builder", def: "Builds execution infrastructure that others can run — checklists, dashboards, SOPs — without being dependent on the creator." },
-      { label: "Org Architect",   def: "Sets the org execution standard. Cadences, tools, and rituals are adopted across teams and persist without them." },
+      { label: "Entry",     def: "Ships tasks when directed; playbooks and SOPs exist but need prompting and maintenance by others." },
+      { label: "Proficient", def: "Builds execution infrastructure that others can run — checklists, dashboards, SOPs — without being dependent on the creator." },
+      { label: "Mastery",   def: "Sets the org execution standard. Cadences, tools, and rituals are adopted across teams and persist without them." },
     ],
     grow: [
-      { label: "Networker",       def: "Follows up inconsistently; pipeline moves with push rather than pull. Closure discipline is developing." },
-      { label: "Pipeline Owner",  def: "Consistent cadence; clean notes and next steps; reliable handoffs across the funnel." },
-      { label: "Business Driver", def: "Builds a growth operating system — SLAs, playbooks, dashboards — that compounds outcomes without constant oversight." },
+      { label: "Entry",       def: "Follows up inconsistently; pipeline moves with push rather than pull. Closure discipline is developing." },
+      { label: "Proficient",  def: "Consistent cadence; clean notes and next steps; reliable handoffs across the funnel." },
+      { label: "Mastery", def: "Builds a growth operating system — SLAs, playbooks, dashboards — that compounds outcomes without constant oversight." },
     ],
   },
   leadership: {
     deliver: [
-      { label: "Basic Reliability", def: "Reactive people management; inconsistent expectations; relies on escalation." },
-      { label: "Solid Operator",    def: "Creates stability; sets clear standards; runs an accountability routine." },
-      { label: "Owner",             def: "Drives outcomes through coaching and systems; protects productive struggle." },
-      { label: "Standard Setter",   def: "Institutionalises delivery excellence — role clarity, escalation norms, and coaching rhythm become the norm." },
+      { label: "Entry",    def: "Creates stability; sets clear standards; runs an accountability routine." },
+      { label: "Proficient",             def: "Drives outcomes through coaching and systems; protects productive struggle." },
+      { label: "Mastery",   def: "Institutionalises delivery excellence — role clarity, escalation norms, and coaching rhythm become the norm." },
     ],
     build: [
-      { label: "Contributor",     def: "Coordinates within their workstream; avoids hard calls; accountability is inconsistent." },
-      { label: "Systems Builder", def: "Leads a workstream end-to-end; clarifies ownership; coaches through blockers; raises IP quality." },
-      { label: "Org Architect",   def: "Builds leaders and culture. Standards and decision-making frameworks persist without them in the room." },
+      { label: "Entry",     def: "Coordinates within their workstream; avoids hard calls; accountability is inconsistent." },
+      { label: "Proficient", def: "Leads a workstream end-to-end; clarifies ownership; coaches through blockers; raises IP quality." },
+      { label: "Mastery",   def: "Builds leaders and culture. Standards and decision-making frameworks persist without them in the room." },
     ],
     grow: [
-      { label: "Networker",       def: "Represents LE in the market but inconsistently — initiative and follow-through are developing." },
-      { label: "Pipeline Owner",  def: "Leads external conversations with confidence; aligns on right-fit partners and enrolments." },
-      { label: "Business Driver", def: "Builds a growth leadership bench; sets conversion standards and trust rituals that scale across the org." },
+      { label: "Entry",       def: "Represents LE in the market but inconsistently — initiative and follow-through are developing." },
+      { label: "Proficient",  def: "Leads external conversations with confidence; aligns on right-fit partners and enrolments." },
+      { label: "Mastery", def: "Builds a growth leadership bench; sets conversion standards and trust rituals that scale across the org." },
     ],
   },
   ip: {
     deliver: [
-      { label: "Basic Reliability", def: "Repeats sessions without capturing learning. IP doesn't improve between cycles." },
-      { label: "Solid Operator",    def: "Captures learnings; makes small, visible improvements each cohort." },
-      { label: "Owner",             def: "Tools and rubrics raise outcomes and consistency across all facilitators." },
-      { label: "Standard Setter",   def: "System-level redesign so delivery quality scales across cohorts without added effort." },
+      { label: "Entry",    def: "Captures learnings; makes small, visible improvements each cohort." },
+      { label: "Proficient",             def: "Tools and rubrics raise outcomes and consistency across all facilitators." },
+      { label: "Mastery",   def: "System-level redesign so delivery quality scales across cohorts without added effort." },
     ],
     build: [
-      { label: "Contributor",     def: "Creates usable assets — templates, guides, frameworks — that others can run a basic version of." },
-      { label: "Systems Builder", def: "Builds playbooks and rubrics that improve outcomes. Runs a clear v1→v2 iteration loop." },
-      { label: "Org Architect",   def: "Creates a scalable IP system — modules, assessments, training packs — adopted across the whole team." },
+      { label: "Entry",     def: "Creates usable assets — templates, guides, frameworks — that others can run a basic version of." },
+      { label: "Proficient", def: "Builds playbooks and rubrics that improve outcomes. Runs a clear v1→v2 iteration loop." },
+      { label: "Mastery",   def: "Creates a scalable IP system — modules, assessments, training packs — adopted across the whole team." },
     ],
     grow: [
-      { label: "Networker",       def: "Uses ad-hoc collateral in conversations; messaging is inconsistent across touchpoints." },
-      { label: "Pipeline Owner",  def: "Conversion IP (scripts, objection handling, proof packs) supports consistent, high-quality conversations." },
-      { label: "Business Driver", def: "Builds a trust engine — case library, positioning kits, proof frameworks — that compounds growth org-wide." },
+      { label: "Entry",       def: "Uses ad-hoc collateral in conversations; messaging is inconsistent across touchpoints." },
+      { label: "Proficient",  def: "Conversion IP (scripts, objection handling, proof packs) supports consistent, high-quality conversations." },
+      { label: "Mastery", def: "Builds a trust engine — case library, positioning kits, proof frameworks — that compounds growth org-wide." },
     ],
   },
   bd: {
     deliver: [
-      { label: "Basic Reliability", def: "Expectation gaps with partners; overpromise and under-communicate." },
-      { label: "Solid Operator",    def: "Smooth partner handoffs; clear scope and comms cadence." },
-      { label: "Owner",             def: "Delivery builds partner trust; repeat engagements grow naturally." },
-      { label: "Standard Setter",   def: "Turns delivery excellence into a renewals, referrals, and expansion flywheel." },
+      { label: "Entry",    def: "Smooth partner handoffs; clear scope and comms cadence." },
+      { label: "Proficient",             def: "Delivery builds partner trust; repeat engagements grow naturally." },
+      { label: "Mastery",   def: "Turns delivery excellence into a renewals, referrals, and expansion flywheel." },
     ],
     build: [
-      { label: "Contributor",     def: "Identifies BD system gaps; builds basic pipeline infrastructure and tracking." },
-      { label: "Systems Builder", def: "Designs repeatable outreach playbooks and qualification frameworks others can run." },
-      { label: "Org Architect",   def: "Builds a BD system that operates without them — partnerships become reliable, scalable channels." },
+      { label: "Entry",     def: "Identifies BD system gaps; builds basic pipeline infrastructure and tracking." },
+      { label: "Proficient", def: "Designs repeatable outreach playbooks and qualification frameworks others can run." },
+      { label: "Mastery",   def: "Builds a BD system that operates without them — partnerships become reliable, scalable channels." },
     ],
     grow: [
-      { label: "Networker",       def: "Random outreach; weak qualification; conversion is low and pipeline is unpredictable." },
-      { label: "Pipeline Owner",  def: "Strong discovery and qualification; prioritises right-fit; conversion quality improves consistently." },
-      { label: "Business Driver", def: "Predictable channel growth while protecting LE standards — filters for fit, doesn't chase volume." },
+      { label: "Entry",       def: "Random outreach; weak qualification; conversion is low and pipeline is unpredictable." },
+      { label: "Proficient",  def: "Strong discovery and qualification; prioritises right-fit; conversion quality improves consistently." },
+      { label: "Mastery", def: "Predictable channel growth while protecting LE standards — filters for fit, doesn't chase volume." },
     ],
   },
   commercial: {
     deliver: [
-      { label: "Basic Reliability", def: "Overcommitment causes firefighting, quality dips, and unplanned cost." },
-      { label: "Solid Operator",    def: "Efficient planning; stable quality; avoids waste." },
-      { label: "Owner",             def: "Improves throughput without diluting quality; uses metrics for capacity and quality decisions." },
-      { label: "Standard Setter",   def: "Delivery economics model enables scale decisions — capacity planning, unit cost, quality tradeoffs." },
+      { label: "Entry",    def: "Efficient planning; stable quality; avoids waste." },
+      { label: "Proficient",             def: "Improves throughput without diluting quality; uses metrics for capacity and quality decisions." },
+      { label: "Mastery",   def: "Delivery economics model enables scale decisions — capacity planning, unit cost, quality tradeoffs." },
     ],
     build: [
-      { label: "Contributor",     def: "Builds functional outputs; doesn't yet factor cost, ROI, or effort vs value into decisions." },
-      { label: "Systems Builder", def: "Chooses what to build based on leverage — reduces cost-to-serve and rework through smart design." },
-      { label: "Org Architect",   def: "Creates compounding leverage with ROI proof — automation, reuse, and process redesign that scales." },
+      { label: "Entry",     def: "Builds functional outputs; doesn't yet factor cost, ROI, or effort vs value into decisions." },
+      { label: "Proficient", def: "Chooses what to build based on leverage — reduces cost-to-serve and rework through smart design." },
+      { label: "Mastery",   def: "Creates compounding leverage with ROI proof — automation, reuse, and process redesign that scales." },
     ],
     grow: [
-      { label: "Networker",       def: "Unclear on pricing and economics; discounting is unmanaged; offer-funnel tradeoffs aren't understood." },
-      { label: "Pipeline Owner",  def: "Runs CAC and conversion experiments with learning memos; improves quality of leads entering the funnel." },
-      { label: "Business Driver", def: "Owns the commercial playbook — pricing logic, channel ROI, forecasting, disciplined tradeoffs at scale." },
+      { label: "Entry",       def: "Unclear on pricing and economics; discounting is unmanaged; offer-funnel tradeoffs aren't understood." },
+      { label: "Proficient",  def: "Runs CAC and conversion experiments with learning memos; improves quality of leads entering the funnel." },
+      { label: "Mastery", def: "Owns the commercial playbook — pricing logic, channel ROI, forecasting, disciplined tradeoffs at scale." },
     ],
   },
   stakeholder: {
     deliver: [
-      { label: "Basic Reliability", def: "Reactive with students, parents, and partners; trust dips during issues." },
-      { label: "Solid Operator",    def: "Handles routine conversations calmly; timely updates and clear boundaries." },
-      { label: "Owner",             def: "Resolves escalations well; transparency and standards maintain trust through difficulty." },
-      { label: "Standard Setter",   def: "Institutionalises trust — parent comms, coaching loops, and mentor alignment become reliable systems." },
+      { label: "Entry",    def: "Handles routine conversations calmly; timely updates and clear boundaries." },
+      { label: "Proficient",             def: "Resolves escalations well; transparency and standards maintain trust through difficulty." },
+      { label: "Mastery",   def: "Institutionalises trust — parent comms, coaching loops, and mentor alignment become reliable systems." },
     ],
     build: [
-      { label: "Contributor",     def: "Communicates updates reactively; misalignment recurs because expectations aren't set early." },
-      { label: "Systems Builder", def: "Anticipates concerns; aligns internal stakeholders early; reduces cross-team friction through clear comms." },
-      { label: "Org Architect",   def: "Builds stakeholder systems — comms cadences, escalation paths, feedback loops — that protect trust at scale." },
+      { label: "Entry",     def: "Communicates updates reactively; misalignment recurs because expectations aren't set early." },
+      { label: "Proficient", def: "Anticipates concerns; aligns internal stakeholders early; reduces cross-team friction through clear comms." },
+      { label: "Mastery",   def: "Builds stakeholder systems — comms cadences, escalation paths, feedback loops — that protect trust at scale." },
     ],
     grow: [
-      { label: "Networker",       def: "Missed follow-ups; inconsistent handling of leads and partners; trust is fragile." },
-      { label: "Pipeline Owner",  def: "High-trust relationships drive referrals and repeat engagement; responsiveness is consistently strong." },
-      { label: "Business Driver", def: "Reputation flywheel — stakeholder experience becomes a growth channel; trust scales through systems, not just effort." },
+      { label: "Entry",       def: "Missed follow-ups; inconsistent handling of leads and partners; trust is fragile." },
+      { label: "Proficient",  def: "High-trust relationships drive referrals and repeat engagement; responsiveness is consistently strong." },
+      { label: "Mastery", def: "Reputation flywheel — stakeholder experience becomes a growth channel; trust scales through systems, not just effort." },
     ],
   },
 };
@@ -639,7 +631,7 @@ export default function App() {
     setWeights({ deliver: p.deliver, build: p.build, grow: p.grow });
   };
 
-  const summary = `LE Competency Framework\n\nDOMAINS:\n  DELIVER (Program Impact)  → Basic Reliability → Solid Operator → Owner → Standard Setter\n  BUILD   (IP + Systems)    → Contributor → Systems Builder → Org Architect\n  GROW    (Revenue + Trust) → Networker → Pipeline Owner → Business Driver\n\nCOMPETENCIES (all roles):\n  Execution Focus · Leadership · IP Development\n  Business Development · Commercial Acumen · Stakeholder Management\n\nROLE RATIOS:\n  CEO                    → D 35 / B 25 / G 40\n  Business Director      → D 30 / B 20 / G 50\n  Marketing Manager      → D 20 / B 25 / G 55\n  Sales Manager          → D 20 / B 10 / G 70\n  As. Program Director   → D 55 / B 30 / G 15\n  Facilitator            → D 70 / B 20 / G 10\n  Student Growth Manager → D 60 / B 15 / G 25\n  Admin Manager          → D 45 / B 45 / G 10\n  Video Manager          → D 30 / B 60 / G 10\n\nCADENCE:\n  Weekly    → Time-track + Kanban\n  Monthly   → Ship proof + Domain review\n  Quarterly → Rate 18 cells + Choose 1 competency to grow\n  6-Monthly → Role ratio review + Team audit + Progression signal\n\nProof > Potential. Same framework. Different weights.`;
+  const summary = `LE Competency Framework\n\nDOMAINS:\n  DELIVER (Program Impact)  → Entry → Proficient → Mastery\n  BUILD   (IP + Systems)    → Entry → Proficient → Mastery\n  GROW    (Revenue + Trust) → Entry → Proficient → Mastery\n\nCOMPETENCIES (all roles):\n  Execution Focus · Leadership · IP Development\n  Business Development · Commercial Acumen · Stakeholder Management\n\nROLE RATIOS:\n  CEO                    → D 35 / B 25 / G 40\n  Business Director      → D 30 / B 20 / G 50\n  Marketing Manager      → D 20 / B 25 / G 55\n  Sales Manager          → D 20 / B 10 / G 70\n  As. Program Director   → D 55 / B 30 / G 15\n  Facilitator            → D 70 / B 20 / G 10\n  Student Growth Manager → D 60 / B 15 / G 25\n  Admin Manager          → D 45 / B 45 / G 10\n  Video Manager          → D 30 / B 60 / G 10\n\nCADENCE:\n  Weekly    → Time-track + Kanban\n  Monthly   → Ship proof + Domain review\n  Quarterly → Rate 18 cells + Choose 1 competency to grow\n  6-Monthly → Role ratio review + Team audit + Progression signal\n\nProof > Potential. Same framework. Different weights.`;
 
   const copy = () => {
     navigator.clipboard.writeText(summary);
