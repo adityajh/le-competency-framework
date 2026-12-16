@@ -313,7 +313,7 @@ function Grid({ weights, onSelect, selected }) {
                       onMouseEnter={e => { if (!isSelected) e.currentTarget.style.boxShadow = `0 0 0 1.5px ${d.color}88`; }}
                       onMouseLeave={e => { e.currentTarget.style.boxShadow = isSelected ? `0 0 0 2.5px ${d.color}` : "none"; }}
                     >
-                      <span style={{ fontSize: 11, color: d.color, opacity: 0.6 }}>&nbsp;</span>
+                      <Dots count={0} color={d.color} />
                     </button>
                   </td>
                 );
