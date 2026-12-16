@@ -209,7 +209,7 @@ const JDI_DATA = [
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 function BelowEntryNote({ d }) {
   return (
-    <div style={{ marginTop: 12, fontSize: 11.5, lineHeight: 1.5, color: "#A50E0E", background: "#FDECEA", borderRadius: 8, padding: "6px 10px" }}>
+    <div style={{ marginTop: 12, fontSize: 11.5, lineHeight: 1.5, color: "#4B5563", background: "#F3F4F6", borderRadius: 8, padding: "6px 10px" }}>
       <strong>Below Entry (red flag):</strong> {BELOW_ENTRY[d.id]}
     </div>
   );
@@ -312,7 +312,7 @@ function Grid({ weights, onSelect, selected }) {
                       onMouseEnter={e => { if (!isSelected) e.currentTarget.style.boxShadow = `0 0 0 1.5px ${d.color}88`; }}
                       onMouseLeave={e => { e.currentTarget.style.boxShadow = isSelected ? `0 0 0 2.5px ${d.color}` : "none"; }}
                     >
-                      <Dots count={comp.intensity[d.id]} color={d.color} />
+                      <span style={{ fontSize: 11, color: d.color, opacity: 0.6 }}>&nbsp;</span>
                     </button>
                   </td>
                 );
@@ -726,7 +726,7 @@ export default function App() {
             {/* Legend */}
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ background: "#F0F4FF", border: "1.5px solid #C7D4F5", borderRadius: 10, padding: "13px 16px", fontSize: 13, color: "#3663AD" }}>
-                <strong>Dot density</strong> = natural intensity of that competency in that domain. All 3 domains always apply — intensity varies by where it naturally lives.
+                Click any cell to see how that competency looks in that domain. All 3 domains always apply to every competency.
               </div>
 
               {/* DELIVER — full width, operational foundation */}
