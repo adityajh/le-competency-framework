@@ -308,13 +308,13 @@ export default function AssessSection({ competencies, levelDefs }) {
             style={{ width: "100%", boxSizing: "border-box", minHeight: 64, marginTop: 12, padding: 12, fontSize: 13, borderRadius: 12, border: "1.5px solid #E5E7EB", fontFamily: "inherit", resize: "vertical" }} />
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12, alignItems: "center" }}>
-            <button onClick={copyAssess} style={{ ...btn, background: INK, color: "#fff", border: "none" }}>{copied === "assess" ? "Copied" : "Copy ratings for the sheet"}</button>
+            <button onClick={copyAssess} style={{ ...btn, background: INK, color: "#fff", border: "none" }}>{copied === "assess" ? "Copied" : "Copy ratings"}</button>
             <button onClick={copyReq} style={{ ...btn, background: "#3663AD", color: "#fff", border: "none" }}>{copied === "req" ? "Copied" : "Copy role needs for the sheet"}</button>
             <button onClick={reset} style={btn}>Reset browser changes</button>
             {copied === "error" && <span style={{ fontSize: 12, color: RED }}>Your browser blocked the clipboard.</span>}
           </div>
           <p style={{ fontSize: 11.5, color: "#9CA3AF", marginTop: 10, lineHeight: 1.6 }}>
-            Changes save in this browser only. To keep them, copy and paste into the Google Sheet: ratings into Initial Assessment from A5, role needs into Role Requirements from A5.
+            Changes save in this browser only. Ratings stay private: to make them permanent, copy them and have the tool's private data updated (they no longer go into the Google Sheet). Role needs go into the Role Requirements tab from A5.
           </p>
         </div>
       </div>
