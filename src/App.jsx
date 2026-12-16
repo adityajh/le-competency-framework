@@ -13,124 +13,131 @@ const DOMAINS = [
 // "Basic Reliability" was retired: it now reads as below Entry, a red flag.
 const DOMAIN_LEVELS = {
   deliver: [
-    { label: "Entry",    color: "#0d9488", summary: "Reliable and independent in their lane. Repeatable outcomes with minimal supervision." },
-    { label: "Proficient",             color: "#047857", summary: "End-to-end accountability. Builds systems so results don't depend on memory or mood." },
-    { label: "Mastery",   color: "#065F46", summary: "Raises the bar for the whole org. Others adopt their methods. Quality scales without them." },
+    { label: "Entry",    color: "#0d9488", summary: "Delivers their own work to the agreed standard, with guidance. Takes about a year to close a development gap." },
+    { label: "Proficient",             color: "#047857", summary: "Delivers results from start to end on their own. Uses their lead for deep thinking, not reminders. Closes a development gap in about six months." },
+    { label: "Mastery",   color: "#065F46", summary: "Sets the standard others work to, and coaches them to reach it. Results hold beyond their own work." },
   ],
   build: [
-    { label: "Entry",     color: "#93A8D4", summary: "Produces functional outputs within their area. Work is usable but not yet scalable or adopted by others." },
-    { label: "Proficient", color: "#3663AD", summary: "Designs repeatable infrastructure. Others can run what they build. Reduces dependency on the creator." },
-    { label: "Mastery",   color: "#1E3A72", summary: "Creates compounding IP. Their systems shape how the org thinks, builds, and improves over time." },
+    { label: "Entry",     color: "#93A8D4", summary: "Makes pieces others can reuse, like a template, a checklist or notes. Works from a clear request." },
+    { label: "Proficient", color: "#3663AD", summary: "Starts from who will use it and what they need. Builds a complete kit that someone else runs without their help." },
+    { label: "Mastery",   color: "#1E3A72", summary: "Keeps a list of what users need next and picks the most valuable items. Releases new versions from real use; others build on them." },
   ],
   grow: [
-    { label: "Entry",       color: "#A78BFA", summary: "Active in the market. Building relationships and pipeline, but conversion and qualification are developing." },
-    { label: "Proficient",  color: "#6366f1", summary: "Owns their funnel end-to-end. Consistent outreach, strong qualification, reliable revenue contribution." },
-    { label: "Mastery", color: "#3730A3", summary: "Shapes growth strategy. Builds channels, partnerships, and trust systems that compound over time." },
+    { label: "Entry",       color: "#A78BFA", summary: "Has a target for relationships and opportunities. Makes new contacts in partner organisations and turns them into projects, apprenticeships, referrals or leads." },
+    { label: "Proficient",  color: "#6366f1", summary: "Has a revenue target for LE's current offers. Builds their own pipeline and wins over decision-makers to close it." },
+    { label: "Mastery", color: "#3730A3", summary: "Owns the full pipeline and business target for an area. Grows it beyond today's business through new senior relationships, new markets or new offers." },
   ],
+};
+
+// Below Entry: a red flag, not a level. Approved wording, 16 Dec 2026.
+const BELOW_ENTRY = {
+  deliver: "Needs reminders to finish routine work. Quality drops when no one checks.",
+  build: "Does the work but leaves nothing others can reuse.",
+  grow: "Does not yet work on outside relationships or new business.",
 };
 
 // ─── LEVEL DEFINITIONS (per competency × domain) ─────────────────────────────
 const LEVEL_DEFS = {
   execution: {
     deliver: [
-      { label: "Entry",    def: "Reliable delivery; resolves routine issues quietly and on time." },
-      { label: "Proficient",             def: "Anticipates risks; improves consistency of student experience." },
-      { label: "Mastery",   def: "Scales boringly excellent delivery; routines protect quality across every cohort." },
+      { label: "Entry", def: "Finishes their own work on time and to standard. Solves routine problems with guidance." },
+      { label: "Proficient", def: "Plans ahead and spots risks early. Runs a module, project or cycle from start to end without reminders." },
+      { label: "Mastery", def: "Sets how work is done in their area. Others follow it, and quality holds when they are away." },
     ],
     build: [
-      { label: "Entry",     def: "Ships tasks when directed; playbooks and SOPs exist but need prompting and maintenance by others." },
-      { label: "Proficient", def: "Builds execution infrastructure that others can run — checklists, dashboards, SOPs — without being dependent on the creator." },
-      { label: "Mastery",   def: "Sets the org execution standard. Cadences, tools, and rituals are adopted across teams and persist without them." },
+      { label: "Entry", def: "Writes down how they work, like a checklist or template, so others can reuse it." },
+      { label: "Proficient", def: "Builds complete kits, like an SOP, checklist and tracker, around what the people using them need. Others have run them without their help." },
+      { label: "Mastery", def: "Keeps a list of what users need next and releases new versions of their systems from real use. Other teams use them, even when they are away." },
     ],
     grow: [
-      { label: "Entry",       def: "Follows up inconsistently; pipeline moves with push rather than pull. Closure discipline is developing." },
-      { label: "Proficient",  def: "Consistent cadence; clean notes and next steps; reliable handoffs across the funnel." },
-      { label: "Mastery", def: "Builds a growth operating system — SLAs, playbooks, dashboards — that compounds outcomes without constant oversight." },
+      { label: "Entry", def: "Follows up with partners and contacts as agreed. Notes the next step each time." },
+      { label: "Proficient", def: "Follows up on their own, without reminders. Every lead and partner has a clear next step." },
+      { label: "Mastery", def: "Sets up the follow-up process for a new channel or market, and proves it works with the first partners or students it brings." },
     ],
   },
   leadership: {
     deliver: [
-      { label: "Entry",    def: "Creates stability; sets clear standards; runs an accountability routine." },
-      { label: "Proficient",             def: "Drives outcomes through coaching and systems; protects productive struggle." },
-      { label: "Mastery",   def: "Institutionalises delivery excellence — role clarity, escalation norms, and coaching rhythm become the norm." },
+      { label: "Entry", def: "Holds a group to clear standards, with guidance." },
+      { label: "Proficient", def: "Gets results by coaching, not doing. Lets people try and learn before stepping in." },
+      { label: "Mastery", def: "Sets direction and standards that teams beyond their own follow. Shows the way and inspires them to deliver." },
     ],
     build: [
-      { label: "Entry",     def: "Coordinates within their workstream; avoids hard calls; accountability is inconsistent." },
-      { label: "Proficient", def: "Leads a workstream end-to-end; clarifies ownership; coaches through blockers; raises IP quality." },
-      { label: "Mastery",   def: "Builds leaders and culture. Standards and decision-making frameworks persist without them in the room." },
+      { label: "Entry", def: "Coordinates people in their work area and writes down agreements. Brings hard calls to their lead." },
+      { label: "Proficient", def: "Sets up their work area so it runs: clear owners, clear priorities and regular reviews. Holds people to what they agreed." },
+      { label: "Mastery", def: "Grows the next leader. The people they developed run things their way without them." },
     ],
     grow: [
-      { label: "Entry",       def: "Represents LE in the market but inconsistently — initiative and follow-through are developing." },
-      { label: "Proficient",  def: "Leads external conversations with confidence; aligns on right-fit partners and enrolments." },
-      { label: "Mastery", def: "Builds a growth leadership bench; sets conversion standards and trust rituals that scale across the org." },
+      { label: "Entry", def: "Represents LE at events, school visits, and parent and partner meetings, after a briefing. People they meet want to continue the conversation." },
+      { label: "Proficient", def: "Leads outside conversations on their own. Gets a clear yes or no from the right partners and collaborators." },
+      { label: "Mastery", def: "Builds their own relationships with senior leaders outside LE and leads those conversations for LE. Brings colleagues into them, so the relationships don't depend on them alone." },
     ],
   },
   ip: {
     deliver: [
-      { label: "Entry",    def: "Captures learnings; makes small, visible improvements each cohort." },
-      { label: "Proficient",             def: "Tools and rubrics raise outcomes and consistency across all facilitators." },
-      { label: "Mastery",   def: "System-level redesign so delivery quality scales across cohorts without added effort." },
+      { label: "Entry", def: "Notes what worked and what didn't after each run. Makes small improvements next time." },
+      { label: "Proficient", def: "Uses and adapts LE's tools and rubrics to get the expected result each run. Shares fixes with the owner." },
+      { label: "Mastery", def: "Their way of running a module or workflow becomes the standard others follow. Quality holds across cohorts and people." },
     ],
     build: [
-      { label: "Entry",     def: "Creates usable assets — templates, guides, frameworks — that others can run a basic version of." },
-      { label: "Proficient", def: "Builds playbooks and rubrics that improve outcomes. Runs a clear v1→v2 iteration loop." },
-      { label: "Mastery",   def: "Creates a scalable IP system — modules, assessments, training packs — adopted across the whole team." },
+      { label: "Entry", def: "Creates pieces others can use, like a template, guide, session plan or marketing asset. Works from a clear request." },
+      { label: "Proficient", def: "Starts from who will use it and what they need. Builds a complete kit, like a playbook, materials or a campaign, that others run fully without them." },
+      { label: "Mastery", def: "Keeps a list of what users need next and picks the most valuable items. Releases new versions of their kits from real use; others build on them." },
     ],
     grow: [
-      { label: "Entry",       def: "Uses ad-hoc collateral in conversations; messaging is inconsistent across touchpoints." },
-      { label: "Proficient",  def: "Conversion IP (scripts, objection handling, proof packs) supports consistent, high-quality conversations." },
-      { label: "Mastery", def: "Builds a trust engine — case library, positioning kits, proof frameworks — that compounds growth org-wide." },
+      { label: "Entry", def: "Adapts LE's stories and materials to each audience, and uses them to open conversations that lead to opportunities." },
+      { label: "Proficient", def: "Uses and improves pitch material, like scripts, answers to common doubts and proof, so conversations reach a clear decision." },
+      { label: "Mastery", def: "Creates the proof and message for a new market or offer, like case studies or a pitch others use." },
     ],
   },
   bd: {
     deliver: [
-      { label: "Entry",    def: "Smooth partner handoffs; clear scope and comms cadence." },
-      { label: "Proficient",             def: "Delivery builds partner trust; repeat engagements grow naturally." },
-      { label: "Mastery",   def: "Turns delivery excellence into a renewals, referrals, and expansion flywheel." },
+      { label: "Entry", def: "Delivers partner work as agreed and updates the partner on time." },
+      { label: "Proficient", def: "Runs a partner project from start to end. The partner comes back or refers others." },
+      { label: "Mastery", def: "Plans partner work so partners renew, refer and grow with LE. Sets the standard for partner work." },
     ],
     build: [
-      { label: "Entry",     def: "Identifies BD system gaps; builds basic pipeline infrastructure and tracking." },
-      { label: "Proficient", def: "Designs repeatable outreach playbooks and qualification frameworks others can run." },
-      { label: "Mastery",   def: "Builds a BD system that operates without them — partnerships become reliable, scalable channels." },
+      { label: "Entry", def: "Keeps a tracker of leads, partners and follow-ups that others can use." },
+      { label: "Proficient", def: "Builds and runs an outreach playbook, shaped by what the team using it needs. Others can run it, and it delivers agreed results." },
+      { label: "Mastery", def: "Improves the outreach system version by version, based on what the team and partners need next, until partnerships run as steady channels without them." },
     ],
     grow: [
-      { label: "Entry",       def: "Random outreach; weak qualification; conversion is low and pipeline is unpredictable." },
-      { label: "Proficient",  def: "Strong discovery and qualification; prioritises right-fit; conversion quality improves consistently." },
-      { label: "Mastery", def: "Predictable channel growth while protecting LE standards — filters for fit, doesn't chase volume." },
+      { label: "Entry", def: "Runs outreach and first conversations that bring in opportunities, with guidance. Checks fit using LE's criteria." },
+      { label: "Proficient", def: "Grows their own pipeline through network and outreach. Picks the right fit and converts current offers." },
+      { label: "Mastery", def: "Opens a new market, channel or type of partner for LE, and owns the revenue it brings." },
     ],
   },
   commercial: {
     deliver: [
-      { label: "Entry",    def: "Efficient planning; stable quality; avoids waste." },
-      { label: "Proficient",             def: "Improves throughput without diluting quality; uses metrics for capacity and quality decisions." },
-      { label: "Mastery",   def: "Delivery economics model enables scale decisions — capacity planning, unit cost, quality tradeoffs." },
+      { label: "Entry", def: "Plans work within the agreed budget and time. Flags overruns and waste early." },
+      { label: "Proficient", def: "Uses cost, time and capacity numbers to make delivery decisions on their own." },
+      { label: "Mastery", def: "Owns the cost and capacity of delivery for their area. Leadership decides on growth using their numbers." },
     ],
     build: [
-      { label: "Entry",     def: "Builds functional outputs; doesn't yet factor cost, ROI, or effort vs value into decisions." },
-      { label: "Proficient", def: "Chooses what to build based on leverage — reduces cost-to-serve and rework through smart design." },
-      { label: "Mastery",   def: "Creates compounding leverage with ROI proof — automation, reuse, and process redesign that scales." },
+      { label: "Entry", def: "Weighs effort against value before building something, with guidance." },
+      { label: "Proficient", def: "Builds what gives the most return, and shows how it cuts cost or rework." },
+      { label: "Mastery", def: "Improves what they built, version by version, so each is worth more to LE: new revenue, more value for users, or less cost. Shows the gain each time." },
     ],
     grow: [
-      { label: "Entry",       def: "Unclear on pricing and economics; discounting is unmanaged; offer-funnel tradeoffs aren't understood." },
-      { label: "Proficient",  def: "Runs CAC and conversion experiments with learning memos; improves quality of leads entering the funnel." },
-      { label: "Mastery", def: "Owns the commercial playbook — pricing logic, channel ROI, forecasting, disciplined tradeoffs at scale." },
+      { label: "Entry", def: "Knows LE's fees, costs and margins. Shapes the terms of the opportunities they bring in (fees, scope, timeline) and proposes a deal; their lead approves it." },
+      { label: "Proficient", def: "Tests offers and conversion in their pipeline. Closes negotiations within agreed limits and owns the result." },
+      { label: "Mastery", def: "Designs the pricing and business model for a new offer or market, forecasts it, and owns the commercial results." },
     ],
   },
   stakeholder: {
     deliver: [
-      { label: "Entry",    def: "Handles routine conversations calmly; timely updates and clear boundaries." },
-      { label: "Proficient",             def: "Resolves escalations well; transparency and standards maintain trust through difficulty." },
-      { label: "Mastery",   def: "Institutionalises trust — parent comms, coaching loops, and mentor alignment become reliable systems." },
+      { label: "Entry", def: "Handles routine conversations with students, parents and partners. Takes hard cases to their lead." },
+      { label: "Proficient", def: "Handles escalations and difficult conversations on their own, keeping standards and trust." },
+      { label: "Mastery", def: "Handles the hardest stakeholder situations and shows others how. Inspires the team to take them on, and others now handle similar situations themselves." },
     ],
     build: [
-      { label: "Entry",     def: "Communicates updates reactively; misalignment recurs because expectations aren't set early." },
-      { label: "Proficient", def: "Anticipates concerns; aligns internal stakeholders early; reduces cross-team friction through clear comms." },
-      { label: "Mastery",   def: "Builds stakeholder systems — comms cadences, escalation paths, feedback loops — that protect trust at scale." },
+      { label: "Entry", def: "Asks stakeholders what they need and expect, and writes it down. Shares clear updates and records agreements." },
+      { label: "Proficient", def: "Understands what each stakeholder group needs and plans around it. Gets them to agree on direction early, so there are fewer surprises and less friction." },
+      { label: "Mastery", def: "Sets direction with stakeholders, bringing different needs into one plan they commit to. Builds review routines that keep it current, and other teams use them." },
     ],
     grow: [
-      { label: "Entry",       def: "Missed follow-ups; inconsistent handling of leads and partners; trust is fragile." },
-      { label: "Proficient",  def: "High-trust relationships drive referrals and repeat engagement; responsiveness is consistently strong." },
-      { label: "Mastery", def: "Reputation flywheel — stakeholder experience becomes a growth channel; trust scales through systems, not just effort." },
+      { label: "Entry", def: "Builds contacts in partner organisations and learns what they need. Keeps promises and replies within one working day." },
+      { label: "Proficient", def: "Earns the trust of decision-makers in new and existing accounts. Shapes proposals around their needs; decision-makers bring new proposals to them." },
+      { label: "Mastery", def: "Opens relationships with senior leaders LE has no link to, like a founder, CEO or principal. Understands what their organisation needs, and shapes long-term partnerships around it." },
     ],
   },
 };
@@ -201,6 +208,14 @@ const JDI_DATA = [
 ];
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
+function BelowEntryNote({ d }) {
+  return (
+    <div style={{ marginTop: 12, fontSize: 11.5, lineHeight: 1.5, color: "#A50E0E", background: "#FDECEA", borderRadius: 8, padding: "6px 10px" }}>
+      <strong>Below Entry (red flag):</strong> {BELOW_ENTRY[d.id]}
+    </div>
+  );
+}
+
 function Dots({ count, color, size = 8 }) {
   return (
     <div style={{ display: "flex", gap: 3, justifyContent: "center" }}>
@@ -740,6 +755,7 @@ export default function App() {
                         </div>
                       ))}
                     </div>
+                    <BelowEntryNote d={d} />
                   </div>
                 );
               })()}
@@ -769,6 +785,7 @@ export default function App() {
                           </div>
                         ))}
                       </div>
+                      <BelowEntryNote d={d} />
                     </div>
                   );
                 })}

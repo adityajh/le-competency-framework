@@ -298,6 +298,12 @@ export default function AssessSection({ competencies, levelDefs }) {
             )}
           </div>
 
+          {mode === "rate" && (
+            <p style={{ fontSize: 12, color: "#374151", marginTop: 10, lineHeight: 1.55, background: "#FFF8E6", borderRadius: 10, padding: "8px 12px" }}>
+              <strong>Evidence:</strong> every rating needs a real example of the work. Entry and Proficient: one example the person and their lead agree on. Mastery: at least two examples from two different sources. Nobody rates themselves Mastery on their own word.
+            </p>
+          )}
+
           <textarea value={person.note || ""} onChange={(e) => setNote(e.target.value)} placeholder="Your note on this person"
             style={{ width: "100%", boxSizing: "border-box", minHeight: 64, marginTop: 12, padding: 12, fontSize: 13, borderRadius: 12, border: "1.5px solid #E5E7EB", fontFamily: "inherit", resize: "vertical" }} />
 
