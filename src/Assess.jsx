@@ -1,10 +1,19 @@
 import { useState, useMemo } from "react";
 import { ASSESS_BLOB } from "./assessData.js";
+import DATA from "./designations.json";
 
-// Private assessment tab. Names, role requirements and ratings are stored
+// Role levels come from designations.json (the same file the Designations tab reads).
+const COMP_ORDER = ["execution", "leadership", "ip", "bd", "commercial", "stakeholder"];
+const DOM_ORDER = ["deliver", "build", "grow"];
+const ROLES = DATA.designations.map((d) => ({
+  role: d.title, band: d.band, family: d.family,
+  req: Object.fromEntries(d.req.map((v, i) => [`${COMP_ORDER[Math.floor(i / 3)]}.${DOM_ORDER[i % 3]}`, v === "n/a" ? "" : v])),
+}));
+
+// Private assessment tab. Names, ratings, notes and role cards are stored
 // encrypted (AES-GCM, key from the passphrase via PBKDF2), so nothing readable
-// sits in the public repo. Edits are kept in this browser only; the copy
-// buttons move them into the Google Sheet, which stays the master record.
+// sits in the public repo. Role levels are public and come from designations.json.
+// Edits are kept in this browser only until copied into the private data.
 
 const STORE_KEY = "lecf-assess-v1";
 const LEVELS = ["E", "P", "M"];
@@ -94,9 +103,9 @@ export default function AssessSection({ competencies, levelDefs }) {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [base, setBase] = useState(null);
-  const [edits, setEdits] = useState({ ratings: {}, req: {}, notes: {} });
+  const [edits, setEdits] = useState({ ratings: {}, notes: {} });
   const [who, setWho] = useState(0);
-  const [mode, setMode] = useState("rate"); // "rate" | "req"
+  const mode = "rate";
   const [pane, setPane] = useState("levels"); // "levels" | "card"
   const [hover, setHover] = useState(null); // { comp, dom, level }
   const [copied, setCopied] = useState("");
@@ -108,7 +117,7 @@ export default function AssessSection({ competencies, levelDefs }) {
     try {
       const d = await decrypt(pass.trim());
       const local = loadLocal();
-      if (local && local.version === d.version) setEdits({ ratings: local.ratings || {}, req: local.req || {}, notes: local.notes || {} });
+      if (local && local.version === d.version) setEdits({ ratings: local.ratings || {}, notes: local.notes || {} });
       setBase(d); setPass("");
     } catch {
       setErr("That passphrase didn't work.");
@@ -119,7 +128,7 @@ export default function AssessSection({ competencies, levelDefs }) {
   const people = useMemo(() => base ? base.people.map((p) => ({
     ...p, ratings: { ...p.ratings, ...(edits.ratings[p.name] || {}) }, note: edits.notes[p.name] ?? p.note,
   })) : [], [base, edits]);
-  const roles = useMemo(() => base ? base.roles.map((r) => ({ ...r, req: { ...r.req, ...(edits.req[r.role] || {}) } })) : [], [base, edits]);
+  const roles = ROLES;
 
   if (!base) {
     return (
@@ -143,15 +152,9 @@ export default function AssessSection({ competencies, levelDefs }) {
   const role = roles.find((r) => r.role === person.role);
 
   const pick = (k, level) => {
-    if (mode === "rate") {
-      const cur = edits.ratings[person.name] || {};
-      const val = person.ratings[k] === level ? "" : level; // click again to clear
-      update({ ...edits, ratings: { ...edits.ratings, [person.name]: { ...cur, [k]: val } } });
-    } else if (role) {
-      const cur = edits.req[role.role] || {};
-      const val = role.req[k] === level ? "" : level;
-      update({ ...edits, req: { ...edits.req, [role.role]: { ...cur, [k]: val } } });
-    }
+    const cur = edits.ratings[person.name] || {};
+    const val = person.ratings[k] === level ? "" : level; // click again to clear
+    update({ ...edits, ratings: { ...edits.ratings, [person.name]: { ...cur, [k]: val } } });
   };
   const setNote = (val) => update({ ...edits, notes: { ...edits.notes, [person.name]: val } });
 
@@ -160,8 +163,7 @@ export default function AssessSection({ competencies, levelDefs }) {
     try { await navigator.clipboard.writeText(text); setCopied(label); setTimeout(() => setCopied(""), 2000); } catch { setCopied("error"); }
   };
   const copyAssess = () => copy("assess", tsv(people.map((p) => [p.name, p.role, p.band, ...keys.map((k) => p.ratings[k] || "")])));
-  const copyReq = () => copy("req", tsv(roles.map((r) => [r.role, r.band, r.family, ...keys.map((k) => r.req[k] || "n/a")])));
-  const reset = () => { if (window.confirm("Clear the changes made in this browser and return to the saved data?")) update({ ratings: {}, req: {}, notes: {} }); };
+  const reset = () => { if (window.confirm("Clear the changes made in this browser and return to the saved data?")) update({ ratings: {}, notes: {} }); };
 
   const me = summarise(person, role, keys);
   const hoverText = (() => {
@@ -222,15 +224,6 @@ export default function AssessSection({ competencies, levelDefs }) {
                 <Stat label="Below role" value={me.below} tone={me.below ? RED : GREEN} />
               </div>
             )}
-            <div style={{ marginLeft: "auto", display: "flex", background: "#F3F4F6", borderRadius: 9, padding: 3 }}>
-              {[["rate", "Rate person"], ["req", "Set role needs"]].map(([id, label]) => (
-                <button key={id} onClick={() => setMode(id)} style={{
-                  border: "none", cursor: "pointer", borderRadius: 7, padding: "7px 12px", fontSize: 12, fontWeight: 700,
-                  background: mode === id ? "#fff" : "transparent", color: mode === id ? INK : "#6B7280",
-                  boxShadow: mode === id ? "0 1px 3px rgba(0,0,0,0.12)" : "none",
-                }}>{label}</button>
-              ))}
-            </div>
           </div>
 
           <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
@@ -245,11 +238,6 @@ export default function AssessSection({ competencies, levelDefs }) {
           {pane === "card" && <RoleCard card={person.card} />}
 
           {pane === "levels" && <>
-          {mode === "req" && role && (
-            <div style={{ background: "#FFF8E1", border: "1.5px solid #F5DFA0", borderRadius: 10, padding: "9px 14px", fontSize: 12.5, color: "#6B4E00", marginBottom: 12 }}>
-              Setting what <strong>{role.role}</strong> needs. This applies to everyone in this role{role.note ? `. ${role.note}` : ""}.
-            </div>
-          )}
 
           {!role ? (
             <div style={{ background: "#fff", border: "1.5px dashed #D1D5DB", borderRadius: 14, padding: 28, textAlign: "center", color: "#6B7280", fontSize: 13 }}>
@@ -324,12 +312,11 @@ export default function AssessSection({ competencies, levelDefs }) {
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12, alignItems: "center" }}>
             <button onClick={copyAssess} style={{ ...btn, background: INK, color: "#fff", border: "none" }}>{copied === "assess" ? "Copied" : "Copy ratings"}</button>
-            <button onClick={copyReq} style={{ ...btn, background: "#3663AD", color: "#fff", border: "none" }}>{copied === "req" ? "Copied" : "Copy role needs for the sheet"}</button>
             <button onClick={reset} style={btn}>Reset browser changes</button>
             {copied === "error" && <span style={{ fontSize: 12, color: RED }}>Your browser blocked the clipboard.</span>}
           </div>
           <p style={{ fontSize: 11.5, color: "#9CA3AF", marginTop: 10, lineHeight: 1.6 }}>
-            Changes save in this browser only. Ratings stay private: to make them permanent, copy them and have the tool's private data updated (they no longer go into the Google Sheet). Role needs go into the Role Requirements tab from A5.
+            Changes save in this browser only. Ratings stay private: to make them permanent, copy them and have the tool's private data updated. Role levels are not edited here; they come from the Designations data.
           </p>
         </div>
       </div>

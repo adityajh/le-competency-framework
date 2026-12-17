@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import { DESIGNATIONS } from "./designations.js";
+import DATA from "./designations.json";
+const DESIGNATIONS = DATA.designations;
 
 const LEVEL = { E: { name: "Entry", n: 1 }, P: { name: "Proficient", n: 2 }, M: { name: "Mastery", n: 3 } };
 const NICE = { execution: "Execution focus", leadership: "Leadership", ip: "IP development", bd: "Business development", commercial: "Commercial acumen", stakeholder: "Stakeholder management" };
