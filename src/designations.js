@@ -1577,22 +1577,22 @@ export const DESIGNATIONS = [
   "req": [
    "M",
    "M",
-   "E",
+   "P",
+   "M",
+   "M",
+   "P",
    "M",
    "P",
    "P",
    "M",
    "P",
-   "E",
    "P",
-   "E",
-   "E",
    "M",
    "P",
-   "E",
+   "P",
    "M",
    "P",
-   "P"
+   "M"
   ]
  },
  {
