@@ -72,7 +72,7 @@ export default function DesignationsSection({ domains, competencies, levelDefs }
             <h3 style={{ fontSize: 19, fontWeight: 900, color: "#160E44", margin: 0 }}>{role.title}</h3>
             <div style={{ fontSize: 13, color: "#6B7280", marginTop: 2 }}>
               {role.band} · {role.family === "Shared" ? "Shared leadership" : `${role.family} / ${role.track}`}
-              {role.pathway !== "Both" ? ` · Pathway: ${role.pathway}` : " · Pathway: Build and Grow"}
+              {role.pathway === "Both" ? " · Pathway: Build and Grow" : role.pathway.includes("led") ? ` · Pathway: ${role.pathway.split(",")[0]}, with both` : ` · Pathway: ${role.pathway}`}
             </div>
           </div>
           <div style={{ display: "flex", background: "#F3F4F6", borderRadius: 999, padding: 3 }}>
