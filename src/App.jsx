@@ -149,37 +149,37 @@ const COMPETENCIES = [
     id: "execution", label: "EXECUTION FOCUS",
     intensity: { deliver: 3, build: 3, grow: 3 },
     description: { deliver: "Runs tight sessions, resolves blockers fast, maintains consistency under pressure.", build: "Ships playbooks, templates, SOPs on schedule. Doesn't wait for perfect conditions.", grow: "Moves BD pipeline forward — follows up, closes loops, tracks momentum." },
-    jdi: ["Initiative", "Analytical Rigour", "Recognise", "Self-assurance"],
+    jdi: ["Recognise", "Initiative", "Self-assurance"],
   },
   {
     id: "leadership", label: "LEADERSHIP",
     intensity: { deliver: 3, build: 2, grow: 2 },
     description: { deliver: "Holds the room, navigates difficult student dynamics, sets the standard.", build: "Defines systems that others can run. Raises IP quality through critique and iteration.", grow: "Leads partner conversations, represents LE with authority and credibility." },
-    jdi: ["Influence", "Self-assurance", "Self-awareness"],
+    jdi: ["Self-awareness", "Range of influence", "Self-assurance"],
   },
   {
     id: "ip", label: "IP DEVELOPMENT",
     intensity: { deliver: 2, build: 3, grow: 1 },
     description: { deliver: "Applies IP to real programs; captures learnings to improve it.", build: "Creates frameworks, rubrics, and tools that encode LE's methodology. The core.", grow: "Uses IP as a trust asset in external conversations and proposals." },
-    jdi: ["Framing", "Judgement", "Analytical Rigour"],
+    jdi: ["Framing", "Recognise", "Analytical rigour"],
   },
   {
     id: "bd", label: "BUSINESS DEVELOPMENT",
     intensity: { deliver: 1, build: 1, grow: 3 },
     description: { deliver: "Connects student work to BD outcomes — projects as proof for partners.", build: "Identifies what systems are needed to scale BD. Builds pipeline infrastructure.", grow: "Generates qualified leads, nurtures relationships, closes partnerships and enrolments." },
-    jdi: ["Influence", "Environmental Radar", "Judgement", "Framing"],
+    jdi: ["Environmental radar", "Range of influence", "Initiative"],
   },
   {
     id: "commercial", label: "COMMERCIAL ACUMEN",
     intensity: { deliver: 1, build: 2, grow: 3 },
     description: { deliver: "Makes program decisions with commercial implications in mind.", build: "Builds tools that encode commercial logic — pricing, unit economics, cost models.", grow: "Negotiates, prices, and structures deals. Understands what drives margin." },
-    jdi: ["Judgement", "Aspiration", "Analytical Rigour"],
+    jdi: ["Analytical rigour", "Aspiration", "Framing"],
   },
   {
     id: "stakeholder", label: "STAKEHOLDER MANAGEMENT",
     intensity: { deliver: 3, build: 2, grow: 3 },
     description: { deliver: "Manages student, parent and partner expectations through the program lifecycle.", build: "Communicates IP decisions to internal team; gets buy-in for changes.", grow: "Builds and maintains trust with external stakeholders — partners, alumni, prospects." },
-    jdi: ["Environmental Radar", "Range of Influence", "Self-awareness"],
+    jdi: ["Environmental radar", "Self-awareness", "Range of influence"],
   },
 ];
 
@@ -199,13 +199,58 @@ const PRESETS = [
 const DEFAULT_COMP_WEIGHTS = { execution: 17, leadership: 17, ip: 17, bd: 17, commercial: 16, stakeholder: 16 };
 
 // ─── JDI DATA ─────────────────────────────────────────────────────────────────
-const JDI_DATA = [
-  { comp: "Execution Focus",        words: "Spot problems fast, fix root causes, take ownership, high accuracy, resilient follow-through.", tags: ["Recognise: Spot & Resolve", "Initiative: Ownership & Challenge", "Analytical Rigour: Accuracy", "Self-assurance: Resilience"] },
-  { comp: "Leadership",             words: "Influence without ego, sets standards, builds accountability, self-aware coaching, calm confidence under pressure.", tags: ["Influence", "Range of Influence: Breadth of styles", "Self-awareness: Insight & Responsiveness", "Self-assurance: Confidence & Resilience"] },
-  { comp: "IP Development",         words: "Turns experience into reusable assets, thinks in systems, frames clearly, uses evidence, improves versions over time.", tags: ["Framing: Articulation & Envision", "Judgement", "Analytical Rigour", "Initiative: Ownership"] },
-  { comp: "Business Development",   words: "Reads people and context, qualifies fit, influences with clarity, frames value fast, moves stakeholders to action.", tags: ["Influence", "Environmental Radar: People & Cultural", "Judgement", "Framing"] },
-  { comp: "Commercial Acumen",      words: "Makes tradeoffs with numbers + judgement, understands unit economics, optimizes ROI, aligns ambition with purpose.", tags: ["Judgement", "Analytical Rigour", "Aspiration: Achievement focus & Purpose"] },
-  { comp: "Stakeholder Management", words: "Builds trust, reads emotions and room dynamics, adapts style without losing firmness, handles expectations early.", tags: ["Environmental Radar: People & Cultural", "Range of Influence: Breadth of styles", "Self-awareness", "Influence"] },
+const JDI_BOXES = [
+  { dim: "Judgement", color: "#0d9488", soft: "#E6F7F6", boxes: [
+    { name: "Recognise", short: "Spot and resolve",
+      means: "Sees what is really going on, here and now, and gets to the root of it.",
+      atLE: "Notices a cohort losing energy and checks why before changing the plan. Asks \"is this needed?\" before building anything.",
+      not: "Fixes symptoms. Builds because building is easy.",
+      ask: ["What problem did you spot early this month?", "How did you check it was the real problem?"] },
+    { name: "Analytical rigour", short: "Accuracy and zoom in, zoom out",
+      means: "Gets the facts and numbers right, and moves between the detail and the big picture (zoom in, zoom out).",
+      atLE: "Checks scan, attendance and NPS data before a decision. Keeps trackers accurate, then steps back to ask what the numbers mean for the cohort.",
+      not: "Decides from one loud example. Lost in detail, or only talks big picture.",
+      ask: ["What data changed your mind recently?", "What does this detail mean for the bigger picture?"] },
+    { name: "Framing", short: "Articulate and envision",
+      means: "Says clearly what matters and where it is heading.",
+      atLE: "Explains a module's purpose in one line. Writes a proposal a parent or partner understands the first time.",
+      not: "Long explanations with no point of view. No picture of what good looks like next year.",
+      ask: ["Can you say this in two sentences?", "What does this look like a year from now?"] },
+  ]},
+  { dim: "Drive", color: "#3663AD", soft: "#EBF1FA", boxes: [
+    { name: "Aspiration", short: "Achievement and purpose",
+      means: "Wants to achieve, for a purpose bigger than themselves.",
+      atLE: "Sets a stretch target and ties it to what students get out of it.",
+      not: "Does the minimum. Ambition only about their own title.",
+      ask: ["What are you aiming for this quarter?", "Why does it matter for students?"] },
+    { name: "Initiative", short: "Ownership and challenge",
+      means: "Moves before being asked, and steps out of their comfort zone.",
+      atLE: "Takes the lead on a hard parent conversation. Starts the relationship their work needs without waiting to be connected.",
+      not: "Waits for reminders. Escalates what they could solve themselves.",
+      ask: ["What did you start this quarter that nobody asked for?", "What did you try that felt uncomfortable?"] },
+    { name: "Self-assurance", short: "Confidence and resilience",
+      means: "Confident enough to act, and bounces back when it goes wrong.",
+      atLE: "Holds a standard when a student pushes back. Recovers from a session that failed and runs the next one well.",
+      not: "Needs approval for every step. Takes a setback personally for days.",
+      ask: ["What went wrong recently?", "What did you do the next day?"] },
+  ]},
+  { dim: "Influence", color: "#6366f1", soft: "#EEEEFF", boxes: [
+    { name: "Self-awareness", short: "Insight and responsiveness",
+      means: "Knows their strengths and gaps, and does something about them.",
+      atLE: "Asks for feedback after a session and changes what they do. Knows when to hand over or ask for help.",
+      not: "Defensive about feedback. Repeats the same mistake.",
+      ask: ["What feedback did you act on this month?", "Where do you need help right now?"] },
+    { name: "Environmental radar", short: "Reads people and the room",
+      means: "Reads people one to one, and reads the room.",
+      atLE: "Notices a quiet student or a tense meeting and adjusts. Senses when a partner is losing interest.",
+      not: "Sticks to the plan after the room has moved on. Surprised by how people react.",
+      ask: ["What did you notice in a room last week that others missed?", "Who is losing interest, and how can you tell?"] },
+    { name: "Range of influence", short: "Personal impact and breadth of styles",
+      means: "Leaves an impression and adapts their style to the audience, bringing people along.",
+      atLE: "Speaks differently to a principal, a parent and a 17-year-old, and lands with each. Trains a colleague until they can run it.",
+      not: "One style for everyone. Gets agreement only through authority.",
+      ask: ["Who did you bring round this month?", "How did you change your approach for them?"] },
+  ]},
 ];
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
@@ -499,45 +544,58 @@ function RatioControls({ weights, compWeights, onChange, onCompChange, presetIdx
 
 // ─── JDI SECTION ─────────────────────────────────────────────────────────────
 function JDISection() {
+  const dimOf = (box) => JDI_BOXES.find((d) => d.boxes.some((b) => b.name === box));
   return (
     <div>
-      <div style={{ background: "#160E44", borderRadius: 12, padding: "22px 26px", marginBottom: 24 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", color: "#25BCBD", textTransform: "uppercase", marginBottom: 8 }}>Behavioural Spine</div>
+      <div style={{ background: "#160E44", borderRadius: 12, padding: "22px 26px", marginBottom: 20 }}>
+        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", color: "#25BCBD", textTransform: "uppercase", marginBottom: 8 }}>Judgement · Drive · Influence</div>
         <div style={{ fontWeight: 800, fontSize: "clamp(16px,2.5vw,20px)", color: "#fff", lineHeight: 1.4 }}>
-          JDI words describe the <em style={{ fontStyle: "normal", color: "#25BCBD" }}>how</em> behind each competency — not the outcomes, but the behaviours that produce them.
+          The levels say <em style={{ fontStyle: "normal", color: "#25BCBD" }}>what</em> someone delivers. JDI is the <em style={{ fontStyle: "normal", color: "#25BCBD" }}>how</em>: the behaviour that makes it possible.
         </div>
-        <div style={{ marginTop: 8, fontSize: 13, color: "#C4C9D4" }}>
-          Pick one JDI growth focus per quarter. Not all of them at once.
+        <div style={{ marginTop: 10, fontSize: 13, color: "#C4C9D4", lineHeight: 1.6 }}>
+          <strong style={{ color: "#fff" }}>Judgement</strong> is checking what is needed before acting. <strong style={{ color: "#fff" }}>Drive</strong> is acting first and following through. <strong style={{ color: "#fff" }}>Influence</strong> is bringing others along, so they can do it too. Influence weighs most.
         </div>
       </div>
-      <div style={{ background: "#fff", border: "1.5px solid #E5E7EB", borderRadius: 12, overflow: "hidden" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-          <thead>
-            <tr style={{ background: "#F8F9FB", borderBottom: "1.5px solid #E5E7EB" }}>
-              <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#374151", width: 190 }}>Competency</th>
-              <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#374151", width: "36%" }}>JDI Words</th>
-              <th style={{ padding: "12px 16px", textAlign: "left", fontWeight: 700, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: "#374151" }}>Behaviour Tags</th>
-            </tr>
-          </thead>
-          <tbody>
-            {JDI_DATA.map((row, i) => (
-              <tr key={row.comp} style={{ borderBottom: i < JDI_DATA.length - 1 ? "1px solid #E5E7EB" : "none", background: i % 2 === 0 ? "#fff" : "#F8F9FB" }}>
-                <td style={{ padding: "13px 16px", fontWeight: 700, fontSize: 13, color: "#160E44", verticalAlign: "top" }}>{row.comp}</td>
-                <td style={{ padding: "13px 16px", fontSize: 13, color: "#1F2937", lineHeight: 1.65, verticalAlign: "top" }}>{row.words}</td>
-                <td style={{ padding: "13px 16px", verticalAlign: "top" }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-                    {row.tags.map(t => (
-                      <span key={t} style={{ fontSize: 11, fontWeight: 600, padding: "3px 9px", borderRadius: 4, background: "#EBF1FA", color: "#3663AD", border: "1px solid #C7D4F5" }}>{t}</span>
-                    ))}
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+        {JDI_BOXES.map((d) => (
+          <div key={d.dim}>
+            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: d.color, margin: "0 0 8px 2px" }}>{d.dim}{d.dim === "Influence" ? " · weighs most" : ""}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {d.boxes.map((b) => (
+                <div key={b.name} style={{ background: "#fff", border: "1.5px solid #E5E7EB", borderTop: `4px solid ${d.color}`, borderRadius: 12, padding: "14px 16px", fontSize: 13, lineHeight: 1.55, color: "#374151" }}>
+                  <div style={{ fontWeight: 800, fontSize: 15, color: "#160E44" }}>{b.name}</div>
+                  <div style={{ fontSize: 11.5, color: d.color, fontWeight: 700, marginBottom: 6 }}>{b.short}</div>
+                  <div style={{ color: "#160E44", fontWeight: 600, marginBottom: 6 }}>{b.means}</div>
+                  <div style={{ marginBottom: 4 }}><strong style={{ color: "#047857" }}>At LE:</strong> {b.atLE}</div>
+                  <div style={{ marginBottom: 8 }}><strong style={{ color: "#6B7280" }}>Not:</strong> {b.not}</div>
+                  <div style={{ background: d.soft, borderRadius: 8, padding: "8px 10px", fontSize: 12.5 }}>
+                    <strong style={{ color: "#160E44" }}>Ask:</strong> {b.ask.join(" ")}
                   </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ marginTop: 24, background: "#fff", border: "1.5px solid #E5E7EB", borderRadius: 12, padding: "16px 18px" }}>
+        <div style={{ fontWeight: 800, fontSize: 14, color: "#160E44", marginBottom: 10 }}>The JDI behind each competency</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 10 }}>
+          {COMPETENCIES.map((c) => (
+            <div key={c.id} style={{ fontSize: 12.5 }}>
+              <div style={{ fontWeight: 800, color: "#160E44", marginBottom: 4 }}>{c.label}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                {c.jdi.map((j) => { const d = dimOf(j); return (
+                  <span key={j} style={{ fontSize: 11.5, fontWeight: 600, padding: "3px 9px", borderRadius: 5, background: d ? d.soft : "#F3F4F6", color: d ? d.color : "#374151" }}>{j}</span>
+                ); })}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
       <div style={{ marginTop: 14, background: "#EEF2FF", borderRadius: 8, padding: "12px 16px", fontSize: 13, color: "#3730A3", fontWeight: 600 }}>
-        Rule: One JDI growth focus per quarter. Not all of them. Pick the one that moves everything else.
+        One JDI growth focus per quarter, not all of them. Pick the one that moves everything else.
       </div>
     </div>
   );
