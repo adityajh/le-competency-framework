@@ -1,6 +1,7 @@
 // Designations and the level each needs, per competency x domain.
 // Source: 'Titles by Band' and 'Role Requirements (draft)' tabs of the LE Team Designations sheet.
 // No names. Order of req: for each competency (execution, leadership, ip, bd, commercial, stakeholder) -> deliver, build, grow.
+// Industry Engagement left out of the tool for now (Adi, 17 Dec 2026); its rows stay in the sheet.
 export const DESIGNATIONS = [
  {
   "title": "Facilitator",
@@ -296,60 +297,6 @@ export const DESIGNATIONS = [
    "E",
    "M",
    "M",
-   "M"
-  ]
- },
- {
-  "title": "Director, Industry",
-  "band": "P5",
-  "family": "Program",
-  "track": "Industry Engagement",
-  "pathway": "Grow",
-  "req": [
-   "M",
-   "E",
-   "M",
-   "P",
-   "P",
-   "P",
-   "E",
-   "E",
-   "E",
-   "M",
-   "E",
-   "M",
-   "P",
-   "E",
-   "P",
-   "M",
-   "P",
-   "M"
-  ]
- },
- {
-  "title": "Senior Director, Industry & Partnerships",
-  "band": "P6",
-  "family": "Program",
-  "track": "Industry Engagement",
-  "pathway": "Grow",
-  "req": [
-   "M",
-   "P",
-   "M",
-   "M",
-   "P",
-   "M",
-   "E",
-   "E",
-   "E",
-   "M",
-   "E",
-   "M",
-   "M",
-   "E",
-   "M",
-   "M",
-   "P",
    "M"
   ]
  },
