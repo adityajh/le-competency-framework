@@ -124,9 +124,9 @@ const LEVEL_DEFS = {
   },
   stakeholder: {
     deliver: [
-      { label: "Entry", def: "Handles routine conversations with students, parents and partners. Takes hard cases to their lead." },
-      { label: "Proficient", def: "Spots a situation turning difficult and takes the lead without being asked. Handles escalations and hard conversations on their own, keeping standards and trust." },
-      { label: "Mastery", def: "Steps into the hardest situations early, before they escalate, and shows others how. Inspires the team to take them on; others now handle similar situations themselves." },
+      { label: "Entry", def: "Knows the students, parents and partners they work with and what each needs. Keeps them engaged as the stakeholder plan sets out: regular updates, clear answers. Takes hard cases to their lead." },
+      { label: "Proficient", def: "Understands what each stakeholder needs and keeps them engaged, working to the stakeholder plan without reminders. Spots a situation turning difficult and takes the lead; handles escalations on their own, keeping trust." },
+      { label: "Mastery", def: "Writes the stakeholder plan for their area: who needs what, how often, and how engagement is measured, like parent and student NPS. Steps into hard situations early, and trains others to engage and handle difficult conversations themselves." },
     ],
     build: [
       { label: "Entry", def: "Asks stakeholders what they need and expect, and writes it down. Shares clear updates and records agreements." },
