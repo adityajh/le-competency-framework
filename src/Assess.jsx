@@ -301,7 +301,7 @@ export default function AssessSection({ competencies, levelDefs }) {
 
           {mode === "rate" && (
             <p style={{ fontSize: 12, color: "#374151", marginTop: 10, lineHeight: 1.55, background: "#FFF8E6", borderRadius: 10, padding: "8px 12px" }}>
-              <strong>Evidence:</strong> every rating needs a real example of the work. Entry and Proficient: one example the person and their lead agree on. Mastery: at least two examples from two different sources. Nobody rates themselves Mastery on their own word.
+              <strong>Evidence:</strong> every rating needs a real example of the work. Entry and Proficient: one example the person and their lead agree on. Mastery: at least two examples from two different sources. Nobody rates themselves Mastery on their own word. <strong>Handover:</strong> "others run it without them" counts only after someone was walked through it, ran it once while the creator watched or reviewed, and the gaps were fixed.
             </p>
           )}
 

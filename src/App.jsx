@@ -15,18 +15,18 @@ const DOMAINS = [
 const DOMAIN_LEVELS = {
   deliver: [
     { label: "Entry",    color: "#0d9488", summary: "Delivers their own work to the agreed standard, with guidance. Takes about a year to close a development gap." },
-    { label: "Proficient",             color: "#047857", summary: "Delivers results from start to end on their own. Uses their lead for deep thinking, not reminders. Closes a development gap in about six months." },
-    { label: "Mastery",   color: "#065F46", summary: "Sets the standard others work to, and coaches them to reach it. Results hold beyond their own work." },
+    { label: "Proficient",             color: "#047857", summary: "Delivers results from start to end on their own and steps in before being asked. Uses their lead for deep thinking, not reminders. Closes a development gap in about six months." },
+    { label: "Mastery",   color: "#065F46", summary: "Sets the standard others work to. Trains, supports and checks until others reach it, and keeps raising it. Results hold beyond their own work." },
   ],
   build: [
     { label: "Entry",     color: "#93A8D4", summary: "Makes pieces others can reuse, like a template, a checklist or notes. Works from a clear request." },
-    { label: "Proficient", color: "#3663AD", summary: "Starts from who will use it and what they need. Builds a complete kit that someone else runs without their help." },
-    { label: "Mastery",   color: "#1E3A72", summary: "Keeps a list of what users need next and picks the most valuable items. Releases new versions from real use; others build on them." },
+    { label: "Proficient", color: "#3663AD", summary: "Checks what users need and what already exists before building. Builds the complete kit on their own, walks users through it, and it gets used without their help." },
+    { label: "Mastery",   color: "#1E3A72", summary: "Picks what is most worth building. What they build is used across LE, improves from feedback and real use, and shows measured benefit. Others build on it." },
   ],
   grow: [
     { label: "Entry",       color: "#A78BFA", summary: "Has a target for relationships and opportunities. Makes new contacts in partner organisations and turns them into projects, apprenticeships, referrals or leads." },
-    { label: "Proficient",  color: "#6366f1", summary: "Has a revenue target for LE's current offers. Builds their own pipeline and wins over decision-makers to close it." },
-    { label: "Mastery", color: "#3730A3", summary: "Owns the full pipeline and business target for an area. Grows it beyond today's business through new senior relationships, new markets or new offers." },
+    { label: "Proficient",  color: "#6366f1", summary: "Has a revenue target for LE's current offers. Takes the lead with contacts, steers conversations and brings them to a decision. Builds and closes their own pipeline." },
+    { label: "Mastery", color: "#3730A3", summary: "Owns the full pipeline and business target for an area. Brings the right LE people in at the right time and turns relationships into revenue or delivery. Grows beyond today's business through new senior relationships, markets or offers." },
   ],
 };
 
@@ -42,13 +42,13 @@ const LEVEL_DEFS = {
   execution: {
     deliver: [
       { label: "Entry", def: "Finishes their own work on time and to standard. Solves routine problems with guidance." },
-      { label: "Proficient", def: "Plans ahead and spots risks early. Runs a module, project or cycle from start to end without reminders." },
-      { label: "Mastery", def: "Sets how work is done in their area. Others follow it, and quality holds when they are away." },
+      { label: "Proficient", def: "Plans ahead and spots risks early, and acts on them without being asked. Runs a module, project or cycle from start to end without reminders." },
+      { label: "Mastery", def: "Sets how work is done in their area and trains others in it. Others follow it, and quality holds when they are away." },
     ],
     build: [
       { label: "Entry", def: "Writes down how they work, like a checklist or template, so others can reuse it." },
-      { label: "Proficient", def: "Builds complete kits, like an SOP, checklist and tracker, around what the people using them need. Others have run them without their help." },
-      { label: "Mastery", def: "Keeps a list of what users need next and releases new versions of their systems from real use. Other teams use them, even when they are away." },
+      { label: "Proficient", def: "Checks what users need and what already exists, then builds on their own a complete kit, like an SOP, checklist and tracker. Walks users through it; they have run it without their help." },
+      { label: "Mastery", def: "Their systems are used across teams. Improves them from feedback and real use, version by version, and shows what each version saves or improves." },
     ],
     grow: [
       { label: "Entry", def: "Follows up with partners and contacts as agreed. Notes the next step each time." },
@@ -59,30 +59,30 @@ const LEVEL_DEFS = {
   leadership: {
     deliver: [
       { label: "Entry", def: "Holds a group to clear standards, with guidance." },
-      { label: "Proficient", def: "Gets results by coaching, not doing. Lets people try and learn before stepping in." },
-      { label: "Mastery", def: "Sets direction and standards that teams beyond their own follow. Shows the way and inspires them to deliver." },
+      { label: "Proficient", def: "Gets results by coaching, not doing. Trains and supports people, checks they can do it, then lets them try before stepping in." },
+      { label: "Mastery", def: "Sets direction and standards that teams beyond their own follow, and keeps raising them. Shows the way, inspires others and takes in their ideas." },
     ],
     build: [
       { label: "Entry", def: "Coordinates people in their work area and writes down agreements. Brings hard calls to their lead." },
       { label: "Proficient", def: "Sets up their work area so it runs: clear owners, clear priorities and regular reviews. Holds people to what they agreed." },
-      { label: "Mastery", def: "Grows the next leader. The people they developed run things their way without them." },
+      { label: "Mastery", def: "Grows the next leader: trains, monitors and keeps raising their standard. The people they developed run things their way without them." },
     ],
     grow: [
       { label: "Entry", def: "Represents LE at events, school visits, and parent and partner meetings, after a briefing. People they meet want to continue the conversation." },
-      { label: "Proficient", def: "Leads outside conversations on their own. Gets a clear yes or no from the right partners and collaborators." },
-      { label: "Mastery", def: "Builds their own relationships with senior leaders outside LE and leads those conversations for LE. Brings colleagues into them, so the relationships don't depend on them alone." },
+      { label: "Proficient", def: "Takes the lead in outside conversations, steers them and manages the energy in the room. Gets a clear yes or no from the right partners and collaborators." },
+      { label: "Mastery", def: "Builds their own relationships with senior leaders outside LE and leads those conversations for LE. Brings colleagues into them and adapts to their ideas, so the relationships don't depend on them alone." },
     ],
   },
   ip: {
     deliver: [
       { label: "Entry", def: "Notes what worked and what didn't after each run. Makes small improvements next time." },
       { label: "Proficient", def: "Uses and adapts LE's tools and rubrics to get the expected result each run. Shares fixes with the owner." },
-      { label: "Mastery", def: "Their way of running a module or workflow becomes the standard others follow. Quality holds across cohorts and people." },
+      { label: "Mastery", def: "Writes down their way of running a module or workflow and trains others in it until it becomes the standard. Quality holds across cohorts and people." },
     ],
     build: [
       { label: "Entry", def: "Creates pieces others can use, like a template, guide, session plan or marketing asset. Works from a clear request." },
-      { label: "Proficient", def: "Starts from who will use it and what they need. Builds a complete kit, like a playbook, materials or a campaign, that others run fully without them." },
-      { label: "Mastery", def: "Keeps a list of what users need next and picks the most valuable items. Releases new versions of their kits from real use; others build on them." },
+      { label: "Proficient", def: "Checks it is needed: gets feedback, looks at how people work and what already exists. Then builds on their own a complete kit, like a playbook, materials or a campaign, and walks others through it until they run it fully without them." },
+      { label: "Mastery", def: "Picks what is most worth building. Their kits are used across LE, improve from real use and feedback, and show measured benefit; others build on them." },
     ],
     grow: [
       { label: "Entry", def: "Adapts LE's stories and materials to each audience, and uses them to open conversations that lead to opportunities." },
@@ -98,13 +98,13 @@ const LEVEL_DEFS = {
     ],
     build: [
       { label: "Entry", def: "Keeps a tracker of leads, partners and follow-ups that others can use." },
-      { label: "Proficient", def: "Builds and runs an outreach playbook, shaped by what the team using it needs. Others can run it, and it delivers agreed results." },
+      { label: "Proficient", def: "Builds and runs an outreach playbook shaped by what the team needs, and trains the team in it. Others can run it, and it delivers agreed results." },
       { label: "Mastery", def: "Improves the outreach system version by version, based on what the team and partners need next, until partnerships run as steady channels without them." },
     ],
     grow: [
       { label: "Entry", def: "Runs outreach and first conversations that bring in opportunities, with guidance. Checks fit using LE's criteria." },
-      { label: "Proficient", def: "Grows their own pipeline through network and outreach. Picks the right fit and converts current offers." },
-      { label: "Mastery", def: "Opens a new market, channel or type of partner for LE, and owns the revenue it brings." },
+      { label: "Proficient", def: "Grows their own pipeline through network and outreach. Takes each conversation forward to a decision, picks the right fit and converts current offers." },
+      { label: "Mastery", def: "Opens a new market, channel or type of partner for LE. Brings in the right LE people at the right time and owns the revenue it brings." },
     ],
   },
   commercial: {
@@ -127,18 +127,18 @@ const LEVEL_DEFS = {
   stakeholder: {
     deliver: [
       { label: "Entry", def: "Handles routine conversations with students, parents and partners. Takes hard cases to their lead." },
-      { label: "Proficient", def: "Handles escalations and difficult conversations on their own, keeping standards and trust." },
-      { label: "Mastery", def: "Handles the hardest stakeholder situations and shows others how. Inspires the team to take them on, and others now handle similar situations themselves." },
+      { label: "Proficient", def: "Spots a situation turning difficult and takes the lead without being asked. Handles escalations and hard conversations on their own, keeping standards and trust." },
+      { label: "Mastery", def: "Steps into the hardest situations early, before they escalate, and shows others how. Inspires the team to take them on; others now handle similar situations themselves." },
     ],
     build: [
       { label: "Entry", def: "Asks stakeholders what they need and expect, and writes it down. Shares clear updates and records agreements." },
-      { label: "Proficient", def: "Understands what each stakeholder group needs and plans around it. Gets them to agree on direction early, so there are fewer surprises and less friction." },
+      { label: "Proficient", def: "Understands what each stakeholder group needs, gets their feedback, and plans around it. Starts the conversations their work needs and gets agreement on direction early, so there are fewer surprises." },
       { label: "Mastery", def: "Sets direction with stakeholders, bringing different needs into one plan they commit to. Builds review routines that keep it current, and other teams use them." },
     ],
     grow: [
       { label: "Entry", def: "Builds contacts in partner organisations and learns what they need. Keeps promises and replies within one working day." },
-      { label: "Proficient", def: "Earns the trust of decision-makers in new and existing accounts. Shapes proposals around their needs; decision-makers bring new proposals to them." },
-      { label: "Mastery", def: "Opens relationships with senior leaders LE has no link to, like a founder, CEO or principal. Understands what their organisation needs, and shapes long-term partnerships around it." },
+      { label: "Proficient", def: "Earns the trust of decision-makers in new and existing accounts. Steers conversations, shapes proposals around their needs and brings them to a decision." },
+      { label: "Mastery", def: "Opens relationships with senior leaders LE has no link to and understands what their organisation needs. Brings the right LE people in at the right time, hands over the day-to-day, and keeps every stakeholder connected, so the partnership lasts without them." },
     ],
   },
 };
@@ -801,6 +801,7 @@ export default function App() {
                 <div><strong>Inside a band</strong> you grow Entry → Proficient → Mastery. That changes pay, not title.</div>
                 <div><strong>Promotion</strong> moves you to the next band and changes your title. It needs evidence from two sources, the minimum time in band (12 months in bands 1–3, 18 in bands 4–6) and an open seat.</div>
                 <div><strong>Every rating</strong> needs a real example of the work. Mastery needs at least two, from two different sources.</div>
+                <div><strong>Handover counts:</strong> "others run it without them" only counts once someone was walked through it and ran it while the creator watched or reviewed.</div>
               </div>
             </div>
           </div>
