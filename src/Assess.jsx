@@ -97,6 +97,7 @@ export default function AssessSection({ competencies, levelDefs }) {
   const [edits, setEdits] = useState({ ratings: {}, req: {}, notes: {} });
   const [who, setWho] = useState(0);
   const [mode, setMode] = useState("rate"); // "rate" | "req"
+  const [pane, setPane] = useState("levels"); // "levels" | "card"
   const [hover, setHover] = useState(null); // { comp, dom, level }
   const [copied, setCopied] = useState("");
 
@@ -232,6 +233,18 @@ export default function AssessSection({ competencies, levelDefs }) {
             </div>
           </div>
 
+          <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
+            {[["levels", "Competencies"], ["card", "Role card"]].map(([id, label]) => (
+              <button key={id} onClick={() => setPane(id)} style={{
+                border: "1.5px solid " + (pane === id ? INK : "#E5E7EB"), background: pane === id ? INK : "#fff",
+                color: pane === id ? "#fff" : "#374151", borderRadius: 999, padding: "6px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+              }}>{label}</button>
+            ))}
+          </div>
+
+          {pane === "card" && <RoleCard card={person.card} />}
+
+          {pane === "levels" && <>
           {mode === "req" && role && (
             <div style={{ background: "#FFF8E1", border: "1.5px solid #F5DFA0", borderRadius: 10, padding: "9px 14px", fontSize: 12.5, color: "#6B4E00", marginBottom: 12 }}>
               Setting what <strong>{role.role}</strong> needs. This applies to everyone in this role{role.note ? `. ${role.note}` : ""}.
@@ -304,6 +317,8 @@ export default function AssessSection({ competencies, levelDefs }) {
             </p>
           )}
 
+          </>}
+
           <textarea value={person.note || ""} onChange={(e) => setNote(e.target.value)} placeholder="Your note on this person"
             style={{ width: "100%", boxSizing: "border-box", minHeight: 64, marginTop: 12, padding: 12, fontSize: 13, borderRadius: 12, border: "1.5px solid #E5E7EB", fontFamily: "inherit", resize: "vertical" }} />
 
@@ -319,6 +334,42 @@ export default function AssessSection({ competencies, levelDefs }) {
         </div>
       </div>
       <style>{`.assess-grid > * { min-width: 0; } @media (max-width: 760px) { .assess-grid { grid-template-columns: 1fr !important; } .assess-people { max-height: 260px !important; } }`}</style>
+    </div>
+  );
+}
+
+const QUARTERS = ["Q1 (Apr-Jun)", "Q2 (Jul-Sep)", "Q3 (Oct-Dec)", "Q4 (Jan-Mar)"];
+function Block({ title, children }) {
+  return (
+    <div style={{ background: "#fff", border: "1.5px solid #E5E7EB", borderRadius: 12, padding: "12px 16px", marginBottom: 10 }}>
+      <div style={{ fontSize: 10.5, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#6B7280", marginBottom: 6 }}>{title}</div>
+      <div style={{ fontSize: 13, color: "#1F2937", lineHeight: 1.6, whiteSpace: "pre-line" }}>{children}</div>
+    </div>
+  );
+}
+function RoleCard({ card }) {
+  if (!card) return <div style={{ background: "#fff", border: "1.5px dashed #D1D5DB", borderRadius: 14, padding: 24, textAlign: "center", color: "#6B7280", fontSize: 13 }}>No role card for this person yet.</div>;
+  const two = (a) => a.filter((x) => x && x.trim()).join("\n");
+  return (
+    <div>
+      <div style={{ fontSize: 12.5, color: "#6B7280", margin: "0 0 10px" }}>
+        This year's KRA, from the strategy map. {card.kra_link
+          ? <a href={card.kra_link} target="_blank" rel="noreferrer" style={{ color: "#3663AD", fontWeight: 700 }}>{card.kra_label || "Open KRA"}</a>
+          : <strong>{card.kra_label}</strong>}
+      </div>
+      {card.accountable && <Block title="Accountable for">{card.accountable.replace(/^Accountable for(\s*\(sub-KRA areas\))?:\n?/, "")}</Block>}
+      {card.kra && <Block title="KRA detail">{card.kra}</Block>}
+      {card.metrics && <Block title="Metrics and targets">{card.metrics}</Block>}
+      <Block title="Quarterly reviews">
+        {QUARTERS.map((q, i) => (
+          <div key={q} style={{ display: "flex", gap: 10, padding: "4px 0", borderTop: i ? "1px solid #F0F1F4" : "none" }}>
+            <span style={{ minWidth: 92, fontWeight: 700, color: INK }}>{q}</span>
+            <span style={{ color: card.q[i] ? "#1F2937" : "#9CA3AF" }}>{card.q[i] || "Not yet"}</span>
+          </div>
+        ))}
+      </Block>
+      {two(card.overlaps) && <Block title="Overlaps">{two(card.overlaps)}</Block>}
+      {two(card.gaps) && <Block title="Gaps">{two(card.gaps)}</Block>}
     </div>
   );
 }

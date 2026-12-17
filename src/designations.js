@@ -2,6 +2,7 @@
 // Source: 'Titles by Band' and 'Role Requirements (draft)' tabs of the LE Team Designations sheet.
 // No names. Order of req: for each competency (execution, leadership, ip, bd, commercial, stakeholder) -> deliver, build, grow.
 // Industry Engagement left out of the tool for now (Adi, 17 Dec 2026); its rows stay in the sheet.
+// purpose/work: role cards (held roles) or the Facilitation / Student Success band matrices. No names, no KRAs.
 export const DESIGNATIONS = [
  {
   "title": "Facilitator",
@@ -28,6 +29,16 @@ export const DESIGNATIONS = [
    "E",
    "E",
    "n/a"
+  ],
+  "purpose": "Exists to engage the students experientially towards outcomes.",
+  "work": [
+   "Share session observations to improve programs",
+   "Develop concepts for projects and challenges",
+   "Assessments; scans rated within 48 hours; records in Bridge",
+   "Design and facilitate activities and reflection",
+   "Run modules as designed; draft improvements in Pitara",
+   "Support parent communication; flag concerns",
+   "Support students on project deliverables"
   ]
  },
  {
@@ -55,6 +66,18 @@ export const DESIGNATIONS = [
    "E",
    "E",
    "n/a"
+  ],
+  "purpose": "Exists to engage the students experientially towards outcomes.",
+  "work": [
+   "Develop Programs: Provides inputs for improving existing projects/challenges/experiences based on student needs and learning gaps.",
+   "Prepare Concepts and deliver sessions: Develops specific concepts related to projects/challenges or program requirements.",
+   "Assessments: Conducts and tracks student assessments and maintains individual student progress records in Bridge.",
+   "Facilitate Reflection & Activities: Designs and facilitates activities and reflection that help students understand and apply their learning.",
+   "Design Modules: Takes ownership of designing modules and learning experiences within the programme calendar. Prepares facilitation playbook and manages Pitara on Bridge.",
+   "Dynamic program calendaring: Provides inputs on the learning experiences and activities required within the calendar.",
+   "Parent Relationships: Owns parent relationships through regular communication, WhatsApp newsletters and other engagement initiatives.",
+   "Scoping Projects: Participates in scoping of projects along with student success team to understand client project requirements and prepare for delivery of projects.",
+   "Running Projects: Manages assigned projects and translates agreed project briefs into milestones and student activities. Supports students in executing assigned project activities."
   ]
  },
  {
@@ -82,6 +105,18 @@ export const DESIGNATIONS = [
    "P",
    "P",
    "E"
+  ],
+  "purpose": "Exists to engage the students experientially towards outcomes.",
+  "work": [
+   "Develop Programs: Identifies programme-level gaps and recommends improvements based on execution experience.",
+   "Prepare Concepts and deliver sessions: Guides Sr Facilitators on the concepts and learning requirements needed for effective delivery. Works with external sources and experts for deepening of concept assets",
+   "Assessments: Reviews cohort-level progress and identifies students requiring additional support or intervention.",
+   "Facilitate Reflection & Activities: Ensures reflection and experiential activities are consistently integrated into project execution and programme delivery.",
+   "Design Modules: Reviews and aligns modules to ensure consistency across the programme. Co-develops modules and facilitation playbook with the Sr Facilitator",
+   "Dynamic program calendaring: Owns the programme calendar, its execution and integration with Bridge.",
+   "Parent Relationships: Takes ownership of outliers and exceptional situations",
+   "Scoping Projects: Flags project feasibility and execution challenges to the relevant stakeholders. Provides inputs on student capabilities, learning objectives, feasibility and execution requirements during project scoping.",
+   "Running Projects: Takes complete ownership of project execution, including student teams, timelines, stakeholder coordination and deliverables."
   ]
  },
  {
@@ -109,6 +144,18 @@ export const DESIGNATIONS = [
    "P",
    "P",
    "E"
+  ],
+  "purpose": "",
+  "work": [
+   "Develop Programs: Identifies and experiments with programme enrichment initiatives and student experience improvements.",
+   "Prepare Concepts and deliver sessions: Reviews concept quality and ensures alignment with intended learning outcomes.",
+   "Assessments: Reviews assessment quality and consistency across cohorts. Ensures scans are rated on time.",
+   "Facilitate Reflection & Activities: Strengthens reflection and activity design across learning experiences.",
+   "Design Modules: Reviews module quality, consistency in facilitator playbooks and introduces improvements to enhance student engagement and learning.",
+   "Dynamic program calendaring: Reviews programme implementation and recommends improvements to calendar design and execution.",
+   "Parent Relationships: Sets standards and frequency for parent engagement.",
+   "Scoping Projects: Reviews project scopes for learning fit and feasibility, with the student success team.",
+   "Running Projects: Oversees the quality of project-based learning experiences and supports Leads with complex delivery requirements."
   ]
  },
  {
@@ -136,6 +183,15 @@ export const DESIGNATIONS = [
    "M",
    "P",
    "P"
+  ],
+  "purpose": "Exists to design and deliver the entire curriculum as per the program outcomes.",
+  "work": [
+   "Direction of the facilitation program; new program models",
+   "Standards for modules, playbooks, learning journeys",
+   "Calendar priorities and adaptive calendar calls",
+   "Review assessment insights at program level",
+   "Standards for parent engagement",
+   "Facilitator training arc and capacity plan"
   ]
  },
  {
@@ -163,6 +219,18 @@ export const DESIGNATIONS = [
    "M",
    "M",
    "P"
+  ],
+  "purpose": "",
+  "work": [
+   "Develop Programs: Links innovation with business opportunities and collaborations",
+   "Prepare Concepts and deliver sessions: Advocates new concepts, methodologies and approaches to experiential learning to education and industry partners",
+   "Assessments: Identifies broader opportunities to evolve student development and assessment approaches. Aligns assessment with NEP norms",
+   "Facilitate Reflection & Activities: Develops innovative approaches to experiential learning activities and reflection.",
+   "Design Modules: Drives innovation in module design and learning models. Identifies and creates collaborations with leading practitioners.",
+   "Dynamic program calendaring: Explores new programme structures and opportunities to evolve the learning calendar.",
+   "Parent Relationships: Advocates and communicates LE pedagogy to parents and education community",
+   "Scoping Projects: Engages with industry & academia to identify new technologies and best practices in project management",
+   "Running Projects: Advocates project based learning among industry and education"
   ]
  },
  {
@@ -217,6 +285,16 @@ export const DESIGNATIONS = [
    "P",
    "P",
    "E"
+  ],
+  "purpose": "",
+  "work": [
+   "Industry Projects: Identify and coordinate client projects; support project execution and mentoring for students",
+   "Apprenticeships & Placement: Coordinate apprenticeship opportunities; track student progress; mentor students during apprenticeships",
+   "Self awareness processes: Conduct 1 round of CBPs with every new batch and for the rest coordinate with the coach bench,Coordinate the execution of conflexion, Conduct and hold StorySells, maintain student records",
+   "Competencies Mapping: Track individual student competencies, ensure program challenges and projects are mapped to competencies and maintain student dashboards",
+   "Assessment System: Conduct non-academic assessments and psychometric tests; maintain assessment records",
+   "Program Tools & Workflows: Maintain student dashboards, project templates, trackers and documentation",
+   "Program & Integration: Coordinates monthly Conflexion, student activities and program requirements"
   ]
  },
  {
@@ -244,6 +322,16 @@ export const DESIGNATIONS = [
    "M",
    "M",
    "E"
+  ],
+  "purpose": "Exists to enable students to showcase progress and access opportunities during and after the program.",
+  "work": [
+   "Industry relationships; scope projects; monitor delivery",
+   "Employer relationships; coordinate placements",
+   "Quality of self-awareness processes (CBPs, StorySells)",
+   "Review competency progress and gaps",
+   "Coordinate assessment cycles",
+   "Integrate facilitation and student success",
+   "University relationships"
   ]
  },
  {
@@ -271,6 +359,16 @@ export const DESIGNATIONS = [
    "M",
    "M",
    "P"
+  ],
+  "purpose": "",
+  "work": [
+   "Industry Projects: Own industry project pipeline, quality and outcomes",
+   "Apprenticeships & Placement: Own apprenticeship and placement outcomes; build placement systems",
+   "Self awareness processes: Design and review the overall student development framework",
+   "Competencies Mapping: Own competency frameworks and student development benchmarks",
+   "Assessment System: Design and review assessment systems and their effectiveness",
+   "Program Tools & Workflows: Develop and improve systems, processes and workflows",
+   "Program & Integration: Own program integration, calendars and overall student experience"
   ]
  },
  {
@@ -298,6 +396,16 @@ export const DESIGNATIONS = [
    "M",
    "M",
    "M"
+  ],
+  "purpose": "",
+  "work": [
+   "Industry Projects: Build strategic industry partnerships and expand the project ecosystem",
+   "Apprenticeships & Placement: Develop strategic employer partnerships and long-term placement strategy",
+   "Self awareness processes: Define the philosophy and long-term direction of student development",
+   "Competencies Mapping: Define the long-term competency framework aligned with industry needs",
+   "Assessment System: Set the overall assessment philosophy and standards",
+   "Program Tools & Workflows: Drive long-term systems development and institutional integration",
+   "Program & Integration: Drive program evolution and cross-functional alignment"
   ]
  },
  {
@@ -379,6 +487,16 @@ export const DESIGNATIONS = [
    "P",
    "n/a",
    "E"
+  ],
+  "purpose": "Exists to run ads, build systems to convert enquiries into sales, and maintain the CRM.",
+  "work": [
+   "Plan and run ad campaigns",
+   "Landing pages and lead magnets",
+   "Maintain the CRM",
+   "Actions for every funnel stage",
+   "Lead generation up to qualification",
+   "Website upkeep",
+   "Track metrics across campaigns"
   ]
  },
  {
@@ -541,6 +659,14 @@ export const DESIGNATIONS = [
    "P",
    "n/a",
    "P"
+  ],
+  "purpose": "Exists to turn enquiries into admissions through a clear, honest counselling conversation, and keep the family's journey smooth to day one.",
+  "work": [
+   "Speak to prospects and answer queries",
+   "Support prospects through admission stages",
+   "Maintain student and family data",
+   "Follow up on fee payments",
+   "Keep submitted documents in order"
   ]
  },
  {
@@ -595,6 +721,15 @@ export const DESIGNATIONS = [
    "M",
    "E",
    "M"
+  ],
+  "purpose": "Exists to connect with students in 8th to 12th and influence them to join our programs.",
+  "work": [
+   "Connect with school leads, counsellors and IECs",
+   "Workshops, seminars and events",
+   "Lead magnets to collect student data",
+   "Build the early-stage funnel",
+   "Support prospects through admission stages",
+   "Lead the admissions team"
   ]
  },
  {
@@ -676,6 +811,13 @@ export const DESIGNATIONS = [
    "E",
    "E",
    "n/a"
+  ],
+  "purpose": "Exists to give every LE message a clear, on-brand visual.",
+  "work": [
+   "Static posts, carousels and ad creatives",
+   "Collaterals for outreach and events",
+   "Brand consistency across designs",
+   "Turnaround on design requests"
   ]
  },
  {
@@ -838,6 +980,13 @@ export const DESIGNATIONS = [
    "E",
    "E",
    "n/a"
+  ],
+  "purpose": "Exists to turn what happens at LE into videos that tell our story.",
+  "work": [
+   "Edit video to brand guidelines, on time",
+   "Shoot coverage of projects and events, with shot lists",
+   "Organise and share footage",
+   "Look after media gear"
   ]
  },
  {
@@ -1108,6 +1257,12 @@ export const DESIGNATIONS = [
    "n/a",
    "n/a",
    "n/a"
+  ],
+  "purpose": "Exists to keep the campus clean, ready and stocked every day.",
+  "work": [
+   "Daily space readiness",
+   "Supplies and errands",
+   "Setup support for events"
   ]
  },
  {
@@ -1162,6 +1317,14 @@ export const DESIGNATIONS = [
    "E",
    "E",
    "n/a"
+  ],
+  "purpose": "Exists to keep the space, systems and daily operations running so the team can focus on students and admissions.",
+  "work": [
+   "Office, tech and Wi-Fi readiness",
+   "Petty cash, payments and reconciliations",
+   "Vendors and printing",
+   "Attendance and access systems",
+   "First response on platforms"
   ]
  },
  {
@@ -1513,6 +1676,15 @@ export const DESIGNATIONS = [
    "M",
    "P",
    "P"
+  ],
+  "purpose": "Exists to run the business day to day, admissions, revenue and the program and marketing teams, so present and future programs deliver profitably on our vision.",
+  "work": [
+   "Monitor student outcomes",
+   "Program profitability and expenses",
+   "Industry alliances and business partnerships",
+   "Recruit the program team with the CEO",
+   "Student culture and policies",
+   "Manage the marketing team"
   ]
  },
  {
@@ -1567,6 +1739,15 @@ export const DESIGNATIONS = [
    "M",
    "P",
    "M"
+  ],
+  "purpose": "Exists to set LE's direction, fund its growth, and build a culture where the team runs the business without the CEO in every decision.",
+  "work": [
+   "Set direction and the strategy map with the leadership team",
+   "Final call on hiring, promotions, increments and exits",
+   "Monthly review of program and marketing",
+   "Culture and the work policy",
+   "Investor and funding readiness",
+   "LE's external voice"
   ]
  }
 ];

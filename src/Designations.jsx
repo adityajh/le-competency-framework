@@ -85,6 +85,24 @@ export default function DesignationsSection({ domains, competencies, levelDefs }
           </div>
         </div>
 
+        {(role.purpose || role.work) && (
+          <div style={{ background: "#F9FAFB", borderRadius: 12, padding: "14px 16px", marginBottom: 18 }}>
+            <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", color: "#6B7280", marginBottom: 6 }}>THE ROLE</div>
+            {role.purpose && <p style={{ fontSize: 14, color: "#160E44", margin: "0 0 10px", lineHeight: 1.55, fontWeight: 600 }}>{role.purpose}</p>}
+            {role.work && (
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "#374151", lineHeight: 1.6 }}>
+                {role.work.map((w, i) => {
+                  const c = w.indexOf(": ");
+                  return <li key={i} style={{ marginBottom: 3 }}>{c > 0 && c < 45 ? <><strong style={{ color: "#160E44" }}>{w.slice(0, c)}:</strong>{w.slice(c + 1)}</> : w}</li>;
+                })}
+              </ul>
+            )}
+          </div>
+        )}
+        {!role.work && (
+          <p style={{ fontSize: 12.5, color: "#9CA3AF", margin: "0 0 16px" }}>Role description to come. The levels below apply now.</p>
+        )}
+
         {view === "grid" && (
           <>
             <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 5 }}>
