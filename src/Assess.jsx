@@ -344,6 +344,7 @@ function RoleCard({ card }) {
           ? <a href={card.kra_link} target="_blank" rel="noreferrer" style={{ color: "#3663AD", fontWeight: 700 }}>{card.kra_label || "Open KRA"}</a>
           : <strong>{card.kra_label}</strong>}
       </div>
+      {card.strategy && <Block title="From the 2026 strategy map">{card.strategy}</Block>}
       {card.accountable && <Block title="Accountable for">{card.accountable.replace(/^Accountable for(\s*\(sub-KRA areas\))?:\n?/, "")}</Block>}
       {card.kra && <Block title="KRA detail">{card.kra}</Block>}
       {card.metrics && <Block title="Metrics and targets">{card.metrics}</Block>}
