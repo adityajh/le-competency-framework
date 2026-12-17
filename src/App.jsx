@@ -557,26 +557,58 @@ function JDISection() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
-        {JDI_BOXES.map((d) => (
-          <div key={d.dim}>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: d.color, margin: "0 0 8px 2px" }}>{d.dim}{d.dim === "Influence" ? " · weighs most" : ""}</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {d.boxes.map((b) => (
-                <div key={b.name} style={{ background: "#fff", border: "1.5px solid #E5E7EB", borderTop: `4px solid ${d.color}`, borderRadius: 12, padding: "14px 16px", fontSize: 13, lineHeight: 1.55, color: "#374151" }}>
-                  <div style={{ fontWeight: 800, fontSize: 15, color: "#160E44" }}>{b.name}</div>
-                  <div style={{ fontSize: 11.5, color: d.color, fontWeight: 700, marginBottom: 6 }}>{b.short}</div>
-                  <div style={{ color: "#160E44", fontWeight: 600, marginBottom: 6 }}>{b.means}</div>
-                  <div style={{ marginBottom: 4 }}><strong style={{ color: "#047857" }}>At LE:</strong> {b.atLE}</div>
-                  <div style={{ marginBottom: 8 }}><strong style={{ color: "#6B7280" }}>Not:</strong> {b.not}</div>
-                  <div style={{ background: d.soft, borderRadius: 8, padding: "8px 10px", fontSize: 12.5 }}>
-                    <strong style={{ color: "#160E44" }}>Ask:</strong> {b.ask.join(" ")}
-                  </div>
-                </div>
-              ))}
-            </div>
+      <div className="jdi-grid">
+        {JDI_BOXES.map((d, di) => (
+          <div key={d.dim} className="jdi-head" style={{ gridColumn: di + 1, color: d.color }}>
+            {d.dim}{d.dim === "Influence" ? " · weighs most" : ""}
           </div>
         ))}
+        {JDI_BOXES.flatMap((d, di) => d.boxes.map((b, bi) => (
+          <div key={b.name} className="jdi-card" style={{ "--rowd": bi * 3 + di, "--rowm": di * 3 + bi, borderTop: `4px solid ${d.color}` }}>
+            <div className="jdi-dim" style={{ color: d.color }}>{d.dim}</div>
+            <div style={{ fontWeight: 800, fontSize: 15, color: "#160E44" }}>{b.name}</div>
+            <div style={{ fontSize: 11.5, color: d.color, fontWeight: 700, marginBottom: 6 }}>{b.short}</div>
+            <div style={{ color: "#160E44", fontWeight: 600, marginBottom: 6 }}>{b.means}</div>
+            <div style={{ marginBottom: 4 }}><strong style={{ color: "#047857" }}>At LE:</strong> {b.atLE}</div>
+            <div style={{ marginBottom: 10 }}><strong style={{ color: "#6B7280" }}>Not:</strong> {b.not}</div>
+            <div style={{ marginTop: "auto", background: d.soft, borderRadius: 8, padding: "8px 10px", fontSize: 12.5 }}>
+              <strong style={{ color: "#160E44" }}>Ask:</strong> {b.ask.join(" ")}
+            </div>
+          </div>
+        )))}
+      </div>
+      <style>{`
+        .jdi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+        .jdi-head { grid-row: 1; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 -4px 2px; }
+        .jdi-card { order: var(--rowd); display: flex; flex-direction: column; background: #fff; border: 1.5px solid #E5E7EB; border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.55; color: #374151; }
+        .jdi-dim { display: none; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+        .jdi-head { order: -1; }
+        @media (max-width: 860px) {
+          .jdi-grid { grid-template-columns: 1fr; }
+          .jdi-head { display: none; }
+          .jdi-card { order: var(--rowm); }
+          .jdi-dim { display: block; }
+        }
+      `}</style>
+
+      <div style={{ marginTop: 24, background: "#FFFBEB", border: "1.5px solid #F5DFA0", borderRadius: 12, padding: "18px 20px" }}>
+        <div style={{ fontWeight: 800, fontSize: 15, color: "#160E44", marginBottom: 4 }}>Using this page between KRA reviews</div>
+        <div style={{ fontSize: 13, color: "#6B4E00", marginBottom: 12 }}>A few minutes a week is enough. None of this is a rating; it is how you get better before the next one.</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 12, fontSize: 13, color: "#374151", lineHeight: 1.55 }}>
+          {[
+            ["Each quarter", "Pick one box to grow. Choose the one that would move everything else in your role. Tell your lead which one."],
+            ["Each week", "Spend five minutes with that card's Ask questions. Write one line: the situation, what you did, and what you would do next time."],
+            ["Before a big moment", "Read the right card first: Environmental radar before a parent meeting, Recognise before you build something, Framing before a pitch."],
+            ["After something goes wrong", "Read the \"Not\" line. Look for the pattern, not the blame, and pick one thing to change."],
+            ["With a colleague", "Ask one person a month: \"Where did you see me do this, and where did I miss it?\" Offer to do the same for them."],
+            ["In your one-to-one", "Bring your weekly lines. They become the real examples your next rating needs, and two sources count for Mastery."],
+          ].map(([when, what]) => (
+            <div key={when} style={{ background: "#fff", borderRadius: 10, padding: "10px 12px", border: "1px solid #F3E7C2" }}>
+              <div style={{ fontWeight: 800, color: "#160E44", marginBottom: 2 }}>{when}</div>
+              <div>{what}</div>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div style={{ marginTop: 24, background: "#fff", border: "1.5px solid #E5E7EB", borderRadius: 12, padding: "16px 18px" }}>
