@@ -1,5 +1,6 @@
 import { useState } from "react";
 import AssessSection from "./Assess.jsx";
+import DesignationsSection from "./Designations.jsx";
 
 // ─── DOMAINS ──────────────────────────────────────────────────────────────────
 const DOMAINS = [
@@ -627,7 +628,7 @@ function CadenceSection() {
 // ─── SECTIONS ─────────────────────────────────────────────────────────────────
 const SECTIONS = [
   { id: "map",     label: "The Map" },
-  { id: "ratios",  label: "Role Ratios" },
+  { id: "ratios",  label: "Designations" },
   { id: "jdi",     label: "JDI" },
   { id: "cadence", label: "Cadence" },
   { id: "assess",  label: "Assessment" },
@@ -801,10 +802,10 @@ export default function App() {
         {active === "ratios" && (
           <div>
             <div style={{ marginBottom: 24 }}>
-              <h2 style={{ fontWeight: 900, fontSize: 22, color: "#160E44", margin: "0 0 6px" }}>Role Ratios</h2>
-              <p style={{ fontSize: 13.5, color: "#6B7280", margin: 0 }}>Set domain weights and competency emphasis for each role. The 18-cell framework is the same for everyone.</p>
+              <h2 style={{ fontWeight: 900, fontSize: 22, color: "#160E44", margin: "0 0 6px" }}>Designations</h2>
+              <p style={{ fontSize: 13.5, color: "#6B7280", margin: 0 }}>Every title at LE, by family and band, and the competency level each one needs. Pick a family, then a title.</p>
             </div>
-            <RatioControls weights={weights} compWeights={compWeights} onChange={setWeights} onCompChange={setCompWeights} presetIdx={presetIdx} onPreset={applyPreset} />
+            <DesignationsSection domains={DOMAINS} competencies={COMPETENCIES} levelDefs={LEVEL_DEFS} />
           </div>
         )}
 
