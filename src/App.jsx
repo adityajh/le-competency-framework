@@ -793,7 +793,14 @@ export default function App() {
               </div>
 
               <div style={{ background: "#F3F0FF", border: "1.5px solid #6366f133", borderRadius: 10, padding: "12px 16px", fontSize: 13, color: "#4338CA" }}>
-                <strong>BUILD and GROW are parallel tracks</strong> — a person leans into one based on their role. A Facilitator is deep in Deliver + Build. A Sales Manager is deep in Deliver + Grow. The 18-cell map applies to everyone; the role weights tell you which cells matter most.
+                <strong>BUILD and GROW are parallel tracks</strong> — a person leans into one based on their role. A Facilitator is deep in Deliver + Build. A Sales Manager is deep in Deliver + Grow. The 18-cell map applies to everyone; the Designations tab shows the level each title needs.
+              </div>
+
+              <div style={{ background: "#fff", border: "1.5px solid #E5E7EB", borderRadius: 10, padding: "14px 16px", fontSize: 13, color: "#374151", lineHeight: 1.6 }}>
+                <div style={{ fontWeight: 800, fontSize: 13.5, color: "#160E44", marginBottom: 6 }}>Promotion and rating</div>
+                <div><strong>Inside a band</strong> you grow Entry → Proficient → Mastery. That changes pay, not title.</div>
+                <div><strong>Promotion</strong> moves you to the next band and changes your title. It needs evidence from two sources, the minimum time in band (12 months in bands 1–3, 18 in bands 4–6) and an open seat.</div>
+                <div><strong>Every rating</strong> needs a real example of the work. Mastery needs at least two, from two different sources.</div>
               </div>
             </div>
           </div>
@@ -803,7 +810,7 @@ export default function App() {
           <div>
             <div style={{ marginBottom: 24 }}>
               <h2 style={{ fontWeight: 900, fontSize: 22, color: "#160E44", margin: "0 0 6px" }}>Designations</h2>
-              <p style={{ fontSize: 13.5, color: "#6B7280", margin: 0 }}>Every title at LE, by family and band, and the competency level each one needs. Pick a family, then a title.</p>
+              <p style={{ fontSize: 13.5, color: "#6B7280", margin: 0 }}>Every title at LE and the competency level it needs. Pick a work stream, then a band.</p>
             </div>
             <DesignationsSection domains={DOMAINS} competencies={COMPETENCIES} levelDefs={LEVEL_DEFS} />
           </div>
