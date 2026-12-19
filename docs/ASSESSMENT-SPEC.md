@@ -70,4 +70,4 @@ When opening a round the admin can tick "Self-assessment only". In that round:
 
 ## Two work streams (added 19 Dec 2026)
 
-A person can hold a second role (Notes and role card → second dropdown). Each cell's requirement is the higher of the two roles' levels; one grid, one assessment. First used for Jonathon: S1 Operations Executive + M1 Admissions & Outreach Executive.
+A person can hold a second role (Notes and role card → second dropdown). Each cell's requirement is the higher of the two roles' levels; one grid, one assessment. First used for Jonathon: S2 Sr Operations Executive + M1 Admissions & Outreach Executive.
