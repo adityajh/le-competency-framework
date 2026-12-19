@@ -47,7 +47,7 @@ async function login({ token }) {
 }
 
 async function state(s) {
-  const rounds = await sql`SELECT id, label, status, opened_at, closed_at FROM rounds ORDER BY id`;
+  const rounds = await sql`SELECT id, label, status, mode, opened_at, closed_at FROM rounds ORDER BY id`;
   const admins = await sql`SELECT id, label FROM admins ORDER BY id`;
   if (s.k === "admin") {
     const people = await sql`SELECT p.id, p.meta, p.active, (p.auth_hash IS NOT NULL) AS has_pass, w.wrapped
@@ -70,9 +70,10 @@ async function save(s, { person_id, round_id = null, kind, status = "draft", ct 
   if (!ct || typeof ct !== "string" || ct.length > 200000) fail(400, "Bad data");
   if (!["draft", "submitted"].includes(status)) fail(400, "Bad status");
   if (round_id !== null) {
-    const r = await sql`SELECT status FROM rounds WHERE id = ${round_id}`;
+    const r = await sql`SELECT status, mode FROM rounds WHERE id = ${round_id}`;
     if (!r[0]) fail(400, "No such round");
     if (r[0].status !== "open") fail(409, "This round is closed.");
+    if (kind === "lead" && r[0].mode === "self") fail(409, "This round is self-assessment only.");
   }
   if (s.k === "person") {
     if (person_id !== s.id) fail(403, "Not your record");
@@ -102,7 +103,8 @@ async function adminAction(s, body) {
       if (await openRound()) fail(409, "A round is already open.");
       const label = String(body.label || "").trim().slice(0, 60);
       if (!label) fail(400, "Give the round a name");
-      return (await sql`INSERT INTO rounds (label, opened_by) VALUES (${label}, ${s.id}) RETURNING *`)[0];
+      const mode = body.mode === "self" ? "self" : "full";
+      return (await sql`INSERT INTO rounds (label, opened_by, mode) VALUES (${label}, ${s.id}, ${mode}) RETURNING *`)[0];
     }
     case "close_round":
       return (await sql`UPDATE rounds SET status = 'closed', closed_at = now() WHERE id = ${body.id} AND status = 'open' RETURNING *`)[0] || fail(409, "Not open");

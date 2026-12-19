@@ -289,7 +289,7 @@ export default function AssessSection({ competencies, levelDefs }) {
         <div>
           <h2 style={{ fontWeight: 900, fontSize: 22, color: INK, margin: "0 0 4px" }}>Assessment</h2>
           <div style={{ fontSize: 13, color: "#6B7280" }}>
-            {openRound ? <>Round open: <strong style={{ color: INK }}>{openRound.label}</strong> (since {fmt(openRound.opened_at)})</> : "No round open. Drafts and notes can be saved any time."}
+            {openRound ? <>Round open: <strong style={{ color: INK }}>{openRound.label}</strong>{openRound.mode === "self" ? " · self-assessment only" : ""} (since {fmt(openRound.opened_at)})</> : "No round open. Drafts and notes can be saved any time."}
           </div>
         </div>
         <span style={{ marginLeft: "auto", fontSize: 12.5, color: "#6B7280" }}>Signed in as <strong style={{ color: INK }}>{auth.who.kind === "admin" ? auth.who.label : st.people[0]?.name}</strong></span>
@@ -309,8 +309,9 @@ function PersonView({ ctx, setErr }) {
   const R = openRound?.id ?? null;
   const snaps = st.snaps;
 
+  const selfOnly = openRound?.mode === "self";
   const selfSub = R ? isSubmitted(snaps, me.id, R, "self") : false;
-  const leadSnap = R ? latest(snaps, me.id, R, "lead", "submitted") : null;
+  const leadSnap = R && !selfOnly ? latest(snaps, me.id, R, "lead", "submitted") : null;
   const revealed = !!(selfSub && leadSnap);
 
   const baseSelf = (R && latest(snaps, me.id, R, "self")) || latest(snaps, me.id, null, "self");
@@ -330,6 +331,9 @@ function PersonView({ ctx, setErr }) {
   const higher = diffs.filter((k) => idx(ratings[k]) > idx(lead.ratings[k]));
   const lower = diffs.filter((k) => idx(ratings[k]) < idx(lead.ratings[k]));
   const locked = selfSub;
+  // Self-assessment round: the gap is between your ratings and what your role needs.
+  const roleBelow = selfOnly ? Object.keys(req).filter((k) => req[k] && ratings[k] && idx(ratings[k]) < idx(req[k])) : [];
+  const roleAbove = selfOnly ? Object.keys(ratings).filter((k) => ratings[k] && (!req[k] || idx(ratings[k]) > idx(req[k]))) : [];
 
   const run = async (fn, msg) => { setBusy(true); setErr(""); setSaved(""); try { await fn(); setSaved(msg); } catch (e) { setErr(e.message); } setBusy(false); };
   const saveAll = () => run(async () => {
@@ -354,8 +358,10 @@ function PersonView({ ctx, setErr }) {
       </div>
 
       {!R && <Banner>No round is open. Rate yourself as a draft, write your development goals and keep notes whenever you like. When a round opens, your latest draft is where you start.</Banner>}
-      {R && !selfSub && <Banner tone="warn">{openRound.label} is open. Rate yourself, then submit. Once you submit, your lead's ratings appear when they are ready.</Banner>}
-      {R && selfSub && !leadSnap && <Banner>You've submitted. Your lead hasn't rated yet; their ratings appear here once they do.</Banner>}
+      {R && !selfSub && selfOnly && <Banner tone="warn">{openRound.label} is open. This quarter is a self-assessment: rate yourself, fill in the gap box and your development goals, then submit. Your ratings lock once submitted.</Banner>}
+      {R && selfSub && selfOnly && <Banner tone="ok">You've submitted. Adi will go through it with you in your one-to-one; your agreed goals appear here after that.</Banner>}
+      {R && !selfSub && !selfOnly && <Banner tone="warn">{openRound.label} is open. Rate yourself, then submit. Once you submit, your lead's ratings appear when they are ready.</Banner>}
+      {R && selfSub && !selfOnly && !leadSnap && <Banner>You've submitted. Your lead hasn't rated yet; their ratings appear here once they do.</Banner>}
       {revealed && <Banner tone="ok">Your lead's ratings are in. Cells where you differ are highlighted, and the gap box below lists them.</Banner>}
 
       {lastAgreed && (
@@ -377,6 +383,18 @@ function PersonView({ ctx, setErr }) {
           {Object.entries(lead.reasons).filter(([, v]) => v).map(([k, v]) => (
             <div key={k} style={{ fontSize: 13, marginBottom: 4 }}><strong>{cellName(k, competencies)}</strong> ({LEVEL_NAME[lead.ratings[k]]}): {v}</div>
           ))}
+        </div>
+      )}
+
+      {R && selfOnly && (
+        <div style={{ ...card, marginTop: 12 }}>
+          <div style={label}>Gap box</div>
+          <div style={{ fontSize: 13, color: "#374151", marginBottom: 8, lineHeight: 1.6 }}>
+            {roleBelow.length === 0 && roleAbove.length === 0 && <div>Compare your ratings with the ringed levels your role needs. The cells where you differ will be listed here.</div>}
+            {roleAbove.length > 0 && <div><strong>Above what your role needs</strong>: {roleAbove.map((k) => cellName(k, competencies)).join(", ")}. Give a real example for each.</div>}
+            {roleBelow.length > 0 && <div><strong>Below what your role needs</strong>: {roleBelow.map((k) => cellName(k, competencies)).join(", ")}. What is holding you back?</div>}
+          </div>
+          <textarea style={area} value={gap} onChange={(e) => setGap(e.target.value)} readOnly={locked} placeholder="Write about the cells listed above" />
         </div>
       )}
 
@@ -449,7 +467,7 @@ function AdminView({ ctx, setErr }) {
                   <div style={{ fontSize: 11, color: "#6B7280", marginTop: 1 }}>{p.band ? `${p.band} · ` : ""}{p.role || "No role yet"}</div>
                   {R && <div style={{ marginTop: 4 }}>
                     {chip(s ? "Self ✓" : "Self", s ? "ok" : "")}
-                    {chip(l?.status === "submitted" ? "Lead ✓" : l ? "Lead draft" : "Lead", l?.status === "submitted" ? "ok" : l ? "warn" : "")}
+                    {openRound.mode !== "self" && chip(l?.status === "submitted" ? "Lead ✓" : l ? "Lead draft" : "Lead", l?.status === "submitted" ? "ok" : l ? "warn" : "")}
                     {chip(a ? "Agreed ✓" : "Agreed", a ? "ok" : "")}
                   </div>}
                 </button>
@@ -475,6 +493,8 @@ function PersonAdmin({ ctx, pid, setErr }) {
   const selfR = R ? latest(snaps, pid, R, "self") : null;
   const selfDraft = latest(snaps, pid, null, "self");
   const selfShown = selfR || selfDraft;
+  const selfOnly = openRound?.mode === "self";
+  const L = selfOnly ? null : R; // round in which you rate
   const reflect = (R && latest(snaps, pid, R, "reflect")) || latest(snaps, pid, null, "reflect");
   const agreedBase = R ? latest(snaps, pid, R, "agreed") : null;
   const noteBase = latest(snaps, pid, null, "adminnote");
@@ -523,21 +543,24 @@ function PersonAdmin({ ctx, pid, setErr }) {
 
       {pane === "assess" && (<>
         {!R && <Banner>No round is open, so lead ratings can't be saved yet. Below is {first}'s latest draft. Open a round under "Rounds and passphrases".</Banner>}
-        {R && <Banner tone={leadBase?.status === "submitted" ? "ok" : "warn"}>
+        {R && selfOnly && <Banner tone={selfR?.status === "submitted" ? "ok" : "warn"}>
+          {openRound.label} is a self-assessment round, so you don't rate. {selfR?.status === "submitted" ? `${first} submitted on ${fmt(selfR.saved_at)}. Their ratings are below; after your one-to-one, save the agreed goals.` : `${first} hasn't submitted yet. Below is their latest draft.`}
+        </Banner>}
+        {L && <Banner tone={leadBase?.status === "submitted" ? "ok" : "warn"}>
           {leadBase?.status === "submitted" ? `Your ratings for ${openRound.label} are submitted (${fmt(leadBase.saved_at)}). You can still edit and resubmit until the round closes.` : `Rate ${first} for ${openRound.label}. Any cell off the role requirement needs a one-line reason.`}
           {" "}{selfR?.status === "submitted" ? `${first} submitted self-ratings on ${fmt(selfR.saved_at)}.` : `${first} hasn't submitted self-ratings yet.`}
         </Banner>}
 
         <div style={{ display: "flex", alignItems: "center", marginBottom: 6, gap: 8 }}>
-          <div style={{ ...label, marginBottom: 0 }}>{R ? "Your ratings" : `${first}'s draft self-ratings`}</div>
-          {R && selfShown && <label style={{ marginLeft: "auto", fontSize: 12, color: "#6B7280" }}><input type="checkbox" checked={showSelf} onChange={(e) => setShowSelf(e.target.checked)} /> Show {first}'s self-ratings</label>}
+          <div style={{ ...label, marginBottom: 0 }}>{L ? "Your ratings" : selfR?.status === "submitted" ? `${first}'s submitted self-ratings` : `${first}'s draft self-ratings`}</div>
+          {L && selfShown && <label style={{ marginLeft: "auto", fontSize: 12, color: "#6B7280" }}><input type="checkbox" checked={showSelf} onChange={(e) => setShowSelf(e.target.checked)} /> Show {first}'s self-ratings</label>}
         </div>
         <RatingGrid competencies={competencies} levelDefs={levelDefs} req={req}
-          value={R ? ratings : (selfDraft?.data?.ratings || {})}
-          other={R && showSelf ? selfShown?.data?.ratings : null} otherLabel={`${first}'s self-rating`}
-          editable={!!R && !busy} onPick={(k, v) => setRatings({ ...ratings, [k]: v })} />
+          value={L ? ratings : (selfShown?.data?.ratings || {})}
+          other={L && showSelf ? selfShown?.data?.ratings : null} otherLabel={`${first}'s self-rating`}
+          editable={!!L && !busy} onPick={(k, v) => setRatings({ ...ratings, [k]: v })} />
 
-        {R && needReason.length > 0 && (
+        {L && needReason.length > 0 && (
           <div style={{ ...card, marginTop: 12 }}>
             <div style={label}>Reasons (one line each; Mastery needs two examples from two sources)</div>
             {needReason.map((k) => {
@@ -551,7 +574,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
             })}
           </div>
         )}
-        {R && (
+        {L && (
           <div style={{ display: "flex", gap: 10, margin: "12px 0 16px" }}>
             <button type="button" onClick={() => saveLead("draft")} disabled={busy} style={btn}>Save draft</button>
             <button type="button" onClick={() => saveLead("submitted")} disabled={busy} style={primary}>{leadBase?.status === "submitted" ? "Resubmit" : "Submit ratings"}</button>
@@ -622,6 +645,7 @@ function AdminPage({ ctx, setErr }) {
     return `Q${q} ${fy}-${String(fy + 1).slice(2)}`;
   });
   const [issued, setIssued] = useState(null);
+  const [selfOnlyNew, setSelfOnlyNew] = useState(false);
   const [np, setNp] = useState({ name: "", role: "" });
   const run = async (fn) => { setBusy(true); setErr(""); try { await fn(); await reload(); } catch (e) { setErr(e.message); } setBusy(false); };
 
@@ -653,14 +677,15 @@ function AdminPage({ ctx, setErr }) {
         <div style={label}>Rounds</div>
         {openRound ? (
           <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-            <span style={{ fontSize: 13.5 }}><strong>{openRound.label}</strong> is open · {done(openRound.id, "self")} of {st.people.length} self-ratings and {done(openRound.id, "lead")} of {st.people.length} lead ratings submitted</span>
+            <span style={{ fontSize: 13.5 }}><strong>{openRound.label}</strong> is open{openRound.mode === "self" ? " (self-assessment only)" : ""} · {done(openRound.id, "self")} of {st.people.length} self-ratings{openRound.mode === "self" ? "" : ` and ${done(openRound.id, "lead")} of ${st.people.length} lead ratings`} submitted</span>
             <button type="button" disabled={busy} style={{ ...btn, marginLeft: "auto", borderColor: RED, color: RED }}
               onClick={() => window.confirm(`Close ${openRound.label}? Everything in it becomes read-only.`) && run(() => api({ action: "close_round", id: openRound.id }, auth.session))}>Close round</button>
           </div>
         ) : (
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <input value={newLabel} onChange={(e) => setNewLabel(e.target.value)} style={input} />
-            <button type="button" disabled={busy} style={primary} onClick={() => window.confirm(`Open the round "${newLabel}"? Rate everyone first: the team sees your ratings only after they submit their own.`) && run(() => api({ action: "open_round", label: newLabel }, auth.session))}>Open round</button>
+            <label style={{ fontSize: 13, display: "flex", alignItems: "center", gap: 6 }}><input type="checkbox" checked={selfOnlyNew} onChange={(e) => setSelfOnlyNew(e.target.checked)} /> Self-assessment only (I won't rate this round)</label>
+            <button type="button" disabled={busy} style={primary} onClick={() => window.confirm(selfOnlyNew ? `Open "${newLabel}" as a self-assessment round? Everyone rates themselves and submits; you don't rate.` : `Open the round "${newLabel}"? Rate everyone first: the team sees your ratings only after they submit their own.`) && run(() => api({ action: "open_round", label: newLabel, mode: selfOnlyNew ? "self" : "full" }, auth.session))}>Open round</button>
           </div>
         )}
         {st.rounds.some((r) => r.status === "closed") && (
