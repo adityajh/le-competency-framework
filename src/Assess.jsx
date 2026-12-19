@@ -85,7 +85,7 @@ function LevelSteps({ dom, have, need, other, editable, onPick, onHover }) {
         const isNeed = need === l;
         const isOther = other === l;
         return (
-          <button key={l} type="button" disabled={!editable}
+          <button key={l} type="button" aria-disabled={!editable}
             onClick={() => editable && onPick(l)} onMouseEnter={() => onHover(l)} onFocus={() => onHover(l)}
             aria-label={`${LEVEL_NAME[l]}${isNeed ? " (role needs this)" : ""}`}
             style={{
@@ -559,7 +559,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
       {pane === "assess" && (<>
         {!R && <Banner>No round is open, so lead ratings can't be saved yet. Below is {first}'s latest draft. Open a round under "Rounds and passphrases".</Banner>}
         {R && selfOnly && <Banner tone={selfR?.status === "submitted" ? "ok" : "warn"}>
-          {openRound.label} is a self-assessment round, so you don't rate. {selfR?.status === "submitted" ? `${first} submitted on ${fmt(selfR.saved_at)}. Their ratings are below; after your one-to-one, save the agreed goals.` : `${first} hasn't submitted yet. Below is their latest draft.`}
+          Self-assessment round: no lead rating. {selfR?.status === "submitted" ? `Submitted on ${fmt(selfR.saved_at)}. After the one-to-one, save the agreed goals below.` : "Not submitted yet. Showing the latest draft."}
         </Banner>}
         {L && <Banner tone={leadBase?.status === "submitted" ? "ok" : "warn"}>
           {leadBase?.status === "submitted" ? `Your ratings for ${openRound.label} are submitted (${fmt(leadBase.saved_at)}). You can still edit and resubmit until the round closes.` : `Rate ${first} for ${openRound.label}. Any cell off the role requirement needs a one-line reason.`}
