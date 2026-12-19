@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import DATA from "./designations.json";
 import * as V from "./vault.js";
 
@@ -40,6 +40,14 @@ const RED = "#B3261E";
 const GREEN = "#047857";
 const AMBER = "#B45309";
 const idx = (l) => LEVELS.indexOf(l);
+// Unsaved-changes guard: compare what's on screen with the last saved snapshot.
+const J = (o) => JSON.stringify(o ?? null);
+const cleanR = (r) => Object.fromEntries(Object.entries(r || {}).filter(([, v]) => v).sort());
+const LEAVE_MSG = "You have unsaved changes. Leave without saving?";
+function useReportDirty(ctx, dirty) {
+  useEffect(() => { ctx.dirtyRef.current = dirty; }, [ctx.dirtyRef, dirty]);
+  useEffect(() => () => { ctx.dirtyRef.current = false; }, [ctx.dirtyRef]);
+}
 const KIND_LABEL = { self: "Self-ratings", reflect: "Gap and development draft", lead: "Lead ratings", agreed: "Agreed goals", adminnote: "Admin note", journal: "Personal notes" };
 const EMPTY_DEV = { cells: "", jdi: "", support: "" };
 const fmt = (t) => new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -249,6 +257,12 @@ export default function AssessSection({ competencies, levelDefs }) {
   const [auth, setAuth] = useState(null);
   const [st, setSt] = useState(null);
   const [err, setErr] = useState("");
+  const dirtyRef = useRef(false);
+  useEffect(() => {
+    const h = (e) => { if (dirtyRef.current) { e.preventDefault(); e.returnValue = ""; } };
+    window.addEventListener("beforeunload", h);
+    return () => window.removeEventListener("beforeunload", h);
+  }, []);
 
   const load = useCallback(async (a) => {
     try {
@@ -294,7 +308,7 @@ export default function AssessSection({ competencies, levelDefs }) {
     await api({ action: "save", person_id, round_id, kind, status, ct }, auth.session);
     await load(auth);
   };
-  const ctx = { st, auth, openRound, whoName, saveSnap, reload: () => load(auth), competencies, levelDefs };
+  const ctx = { st, auth, openRound, whoName, saveSnap, reload: () => load(auth), competencies, levelDefs, dirtyRef };
 
   return (
     <div>
@@ -306,7 +320,10 @@ export default function AssessSection({ competencies, levelDefs }) {
           </div>
         </div>
         <span style={{ marginLeft: "auto", fontSize: 12.5, color: "#6B7280" }}>Signed in as <strong style={{ color: INK }}>{auth.who.kind === "admin" ? auth.who.label : st.people[0]?.name}</strong></span>
-        <button type="button" onClick={() => { setAuth(null); setSt(null); setErr(""); }} style={btn}>Lock</button>
+        <button type="button" onClick={() => {
+          if (dirtyRef.current && !window.confirm("You have unsaved changes. Lock anyway? They will be lost.")) return;
+          dirtyRef.current = false; setAuth(null); setSt(null); setErr("");
+        }} style={btn}>Lock</button>
       </div>
       {err && <Banner tone="err">{err}</Banner>}
       {auth.who.kind === "admin" ? <AdminView ctx={ctx} setErr={setErr} /> : <PersonView key={openRound?.id || 0} ctx={ctx} setErr={setErr} />}
@@ -334,6 +351,10 @@ function PersonView({ ctx, setErr }) {
   const [gap, setGap] = useState((R && latest(snaps, me.id, R, "reflect")?.data?.gap) || "");
   const [dev, setDev] = useState(baseReflect?.data?.dev || EMPTY_DEV);
   const [journal, setJournal] = useState(baseJournal?.data?.text || "");
+  const baseGap = (R && latest(snaps, me.id, R, "reflect")?.data?.gap) || "";
+  const dirty = (!(R && isSubmitted(snaps, me.id, R, "self")) && J(cleanR(ratings)) !== J(cleanR(baseSelf?.data?.ratings)))
+    || gap !== baseGap || J(dev) !== J(baseReflect?.data?.dev || EMPTY_DEV) || journal !== (baseJournal?.data?.text || "");
+  useReportDirty(ctx, dirty);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState("");
   const [view, setView] = useState(null);
@@ -464,7 +485,7 @@ function AdminView({ ctx, setErr }) {
     <>
       <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
         {[["people", "People"], ["admin", "Rounds and passphrases"]].map(([id, l]) => (
-          <button key={id} type="button" onClick={() => setTab(id)} style={{ ...btn, borderRadius: 999, background: tab === id ? INK : "#fff", color: tab === id ? "#fff" : "#374151", borderColor: tab === id ? INK : "#E5E7EB" }}>{l}</button>
+          <button key={id} type="button" onClick={() => { if (id !== tab && ctx.dirtyRef.current && !window.confirm(LEAVE_MSG)) return; setTab(id); }} style={{ ...btn, borderRadius: 999, background: tab === id ? INK : "#fff", color: tab === id ? "#fff" : "#374151", borderColor: tab === id ? INK : "#E5E7EB" }}>{l}</button>
         ))}
       </div>
       {tab === "admin" ? <AdminPage ctx={ctx} setErr={setErr} /> : (
@@ -476,7 +497,7 @@ function AdminView({ ctx, setErr }) {
               const l = R && latest(st.snaps, p.id, R, "lead");
               const a = R && latest(st.snaps, p.id, R, "agreed");
               return (
-                <button key={p.id} type="button" onClick={() => setPid(p.id)} style={{ display: "block", width: "100%", textAlign: "left", border: "none", cursor: "pointer", background: active ? "#EEF2FF" : "transparent", borderRadius: 10, padding: "9px 11px", marginBottom: 2 }}>
+                <button key={p.id} type="button" onClick={() => { if (p.id !== pid && ctx.dirtyRef.current && !window.confirm(LEAVE_MSG)) return; setPid(p.id); }} style={{ display: "block", width: "100%", textAlign: "left", border: "none", cursor: "pointer", background: active ? "#EEF2FF" : "transparent", borderRadius: 10, padding: "9px 11px", marginBottom: 2 }}>
                   <div style={{ fontWeight: 700, fontSize: 13, color: INK }}>{p.name}</div>
                   <div style={{ fontSize: 11, color: "#6B7280", marginTop: 1 }}>{roleText(p)}</div>
                   {R && <div style={{ marginTop: 4 }}>
@@ -518,8 +539,12 @@ function PersonAdmin({ ctx, pid, setErr }) {
   const [agreedDev, setAgreedDev] = useState(agreedBase?.data?.dev || reflect?.data?.dev || EMPTY_DEV);
   const [summary, setSummary] = useState(agreedBase?.data?.summary || "");
   const [note, setNote] = useState(noteBase?.data?.note || "");
+  const dirtyA = (L && (J(cleanR(ratings)) !== J(cleanR(leadBase?.data?.ratings)) || J(cleanR(reasons)) !== J(cleanR(leadBase?.data?.reasons))))
+    || (R && (J(agreedDev) !== J(agreedBase?.data?.dev || reflect?.data?.dev || EMPTY_DEV) || summary !== (agreedBase?.data?.summary || "")))
+    || note !== (noteBase?.data?.note || "");
   const [role, setRole] = useState(p.role || "");
   const [role2, setRole2] = useState(p.role2 || "");
+  useReportDirty(ctx, !!dirtyA || role !== (p.role || "") || role2 !== (p.role2 || ""));
   const [pane, setPane] = useState("assess");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState("");
