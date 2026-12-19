@@ -14,6 +14,19 @@ const ROLE_REQ = Object.fromEntries(DATA.designations.map((d) => [d.title, {
   req: Object.fromEntries(d.req.map((v, i) => [`${COMP_ORDER[Math.floor(i / 3)]}.${DOM_ORDER[i % 3]}`, v === "n/a" ? "" : v])),
 }]));
 const TITLES = DATA.designations.map((d) => d.title);
+// A person can hold a second role (two work streams). Each cell needs the higher of the two.
+function reqFor(p) {
+  const a = ROLE_REQ[p?.role]?.req || {};
+  const b = ROLE_REQ[p?.role2]?.req || {};
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) if (v && (!out[k] || "EPM".indexOf(v) > "EPM".indexOf(out[k]))) out[k] = v;
+  return out;
+}
+const roleText = (p) => {
+  if (!p?.role) return "No role yet";
+  const one = `${p.band ? `${p.band} · ` : ""}${p.role}`;
+  return p.role2 ? `${one} + ${ROLE_REQ[p.role2]?.band || ""} · ${p.role2}` : one;
+};
 
 const LEVELS = ["E", "P", "M"];
 const LEVEL_NAME = { E: "Entry", P: "Proficient", M: "Mastery" };
@@ -305,7 +318,7 @@ export default function AssessSection({ competencies, levelDefs }) {
 function PersonView({ ctx, setErr }) {
   const { st, openRound, whoName, saveSnap, competencies, levelDefs } = ctx;
   const me = st.people[0];
-  const req = ROLE_REQ[me.role]?.req || {};
+  const req = reqFor(me);
   const R = openRound?.id ?? null;
   const snaps = st.snaps;
 
@@ -354,7 +367,8 @@ function PersonView({ ctx, setErr }) {
     <div style={{ maxWidth: 980 }}>
       <div style={card}>
         <div style={{ fontWeight: 900, fontSize: 18, color: INK }}>{me.name}</div>
-        <div style={{ fontSize: 13, color: "#6B7280" }}>{me.band ? `${me.band} · ` : ""}{me.role || "No role yet"}</div>
+        <div style={{ fontSize: 13, color: "#6B7280" }}>{roleText(me)}</div>
+        {me.role2 && <div style={{ fontSize: 12, color: "#6B7280", marginTop: 2 }}>Two work streams: each ringed level is the higher of the two roles.</div>}
       </div>
 
       {!R && <Banner>No round is open. Rate yourself as a draft, write your development goals and keep notes whenever you like. When a round opens, your latest draft is where you start.</Banner>}
@@ -464,7 +478,7 @@ function AdminView({ ctx, setErr }) {
               return (
                 <button key={p.id} type="button" onClick={() => setPid(p.id)} style={{ display: "block", width: "100%", textAlign: "left", border: "none", cursor: "pointer", background: active ? "#EEF2FF" : "transparent", borderRadius: 10, padding: "9px 11px", marginBottom: 2 }}>
                   <div style={{ fontWeight: 700, fontSize: 13, color: INK }}>{p.name}</div>
-                  <div style={{ fontSize: 11, color: "#6B7280", marginTop: 1 }}>{p.band ? `${p.band} · ` : ""}{p.role || "No role yet"}</div>
+                  <div style={{ fontSize: 11, color: "#6B7280", marginTop: 1 }}>{roleText(p)}</div>
                   {R && <div style={{ marginTop: 4 }}>
                     {chip(s ? "Self ✓" : "Self", s ? "ok" : "")}
                     {openRound.mode !== "self" && chip(l?.status === "submitted" ? "Lead ✓" : l ? "Lead draft" : "Lead", l?.status === "submitted" ? "ok" : l ? "warn" : "")}
@@ -486,7 +500,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
   const { st, auth, openRound, whoName, saveSnap, reload, competencies, levelDefs } = ctx;
   const p = st.people.find((x) => x.id === pid);
   const first = p.name.split(" ")[0];
-  const req = ROLE_REQ[p.role]?.req || {};
+  const req = reqFor(p);
   const R = openRound?.id ?? null;
   const snaps = st.snaps.filter((s) => s.person_id === pid);
   const leadBase = R ? latest(snaps, pid, R, "lead") : null;
@@ -505,6 +519,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
   const [summary, setSummary] = useState(agreedBase?.data?.summary || "");
   const [note, setNote] = useState(noteBase?.data?.note || "");
   const [role, setRole] = useState(p.role || "");
+  const [role2, setRole2] = useState(p.role2 || "");
   const [pane, setPane] = useState("assess");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState("");
@@ -522,7 +537,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
     run(() => saveSnap(pid, R, "lead", status, { ratings, reasons: Object.fromEntries(needReason.map((k) => [k, reasons[k] || ""])) }), status === "submitted" ? "Ratings submitted." : "Draft saved.");
   };
   const saveRole = () => run(async () => {
-    const meta = await V.sealJSON(st.deks[pid].key, { name: p.name, role, band: ROLE_REQ[role]?.band || "" });
+    const meta = await V.sealJSON(st.deks[pid].key, { name: p.name, role, role2: role && role2 && role2 !== role ? role2 : "", band: ROLE_REQ[role]?.band || "" });
     await api({ action: "update_meta", person_id: pid, meta }, auth.session);
     await reload();
   }, "Role saved.");
@@ -533,7 +548,7 @@ function PersonAdmin({ ctx, pid, setErr }) {
       <div style={{ ...card, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
         <div>
           <div style={{ fontWeight: 900, fontSize: 18, color: INK }}>{p.name}</div>
-          <div style={{ fontSize: 12.5, color: "#6B7280" }}>{p.band ? `${p.band} · ` : ""}{p.role || "No role yet"}{p.has_pass ? "" : " · no passphrase issued yet"}</div>
+          <div style={{ fontSize: 12.5, color: "#6B7280" }}>{roleText(p)}{p.has_pass ? "" : " · no passphrase issued yet"}</div>
         </div>
         <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>
           {pill("assess", "Assessment")}{pill("notes", "Notes and role card")}{pill("history", "History")}
@@ -605,13 +620,17 @@ function PersonAdmin({ ctx, pid, setErr }) {
 
       {pane === "notes" && (<>
         <div style={card}>
-          <div style={label}>Role</div>
+          <div style={label}>Role (add a second role for someone with two work streams; each cell then needs the higher of the two)</div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <select value={role} onChange={(e) => setRole(e.target.value)} style={{ padding: "8px 10px", borderRadius: 8, border: "1.5px solid #E5E7EB", fontFamily: "inherit", fontSize: 13 }}>
               <option value="">No role yet</option>
               {TITLES.map((t) => <option key={t} value={t}>{ROLE_REQ[t].band} · {t}</option>)}
             </select>
-            {role !== (p.role || "") && <button type="button" onClick={saveRole} disabled={busy} style={primary}>Save role</button>}
+            <select value={role2} onChange={(e) => setRole2(e.target.value)} style={{ padding: "8px 10px", borderRadius: 8, border: "1.5px solid #E5E7EB", fontFamily: "inherit", fontSize: 13 }}>
+              <option value="">No second role</option>
+              {TITLES.map((t) => <option key={t} value={t}>{ROLE_REQ[t].band} · {t}</option>)}
+            </select>
+            {(role !== (p.role || "") || role2 !== (p.role2 || "")) && <button type="button" onClick={saveRole} disabled={busy} style={primary}>Save role</button>}
           </div>
         </div>
         <div style={card}>
@@ -712,7 +731,7 @@ function AdminPage({ ctx, setErr }) {
         {st.people.map((p) => (
           <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", borderTop: "1px solid #F0F1F4", flexWrap: "wrap" }}>
             <span style={{ minWidth: 170, fontWeight: 700, fontSize: 13, color: INK }}>{p.name}</span>
-            <span style={{ fontSize: 12, color: "#6B7280", minWidth: 220, flex: 1 }}>{p.role || "No role yet"}</span>
+            <span style={{ fontSize: 12, color: "#6B7280", minWidth: 220, flex: 1 }}>{roleText(p)}</span>
             <span style={{ fontSize: 12, fontWeight: 700, color: p.has_pass ? GREEN : "#9CA3AF" }}>{p.has_pass ? "Passphrase issued" : "No passphrase"}</span>
             <span style={{ display: "flex", gap: 6 }}>
               <button type="button" disabled={busy} style={{ ...btn, padding: "5px 10px" }} onClick={() => issue(p)}>{p.has_pass ? "Reset" : "Issue"}</button>

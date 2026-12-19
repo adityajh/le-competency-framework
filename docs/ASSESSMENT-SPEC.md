@@ -67,3 +67,7 @@ When opening a round the admin can tick "Self-assessment only". In that round:
 - The person rates themselves, and the gap box compares their ratings with what their role needs: above the role, give a real example; below it, say what is holding you back. Then they fill in the development box and submit, and their ratings lock.
 - After submitting they see "Adi will go through it with you in your one-to-one".
 - The admin sees their submitted ratings, gap text and development draft, then saves the agreed goals after the one-to-one.
+
+## Two work streams (added 19 Dec 2026)
+
+A person can hold a second role (Notes and role card → second dropdown). Each cell's requirement is the higher of the two roles' levels; one grid, one assessment. First used for Jonathon: S1 Operations Executive + M1 Admissions & Outreach Executive.
